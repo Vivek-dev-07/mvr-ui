@@ -1,0 +1,432 @@
+<main class="workspace" [class.dark-theme]="isDarkTheme">
+  <section class="shell review-shell">
+    <header class="review-header">
+      <div class="brand-line">
+        <span class="doc-icon"></span>
+        <div>
+          <h1>MVR Review</h1>
+          <p>{{ pdfFileName }} · Review highlighted driver records and validate extracted fields.</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <span class="review-progress-chip">{{ completionPercent }}% Complete</span>
+        <span>{{ pendingFields.length }} Pending</span>
+        <span>{{ lowFields.length }} Low Conf</span>
+        <button
+          class="theme-toggle"
+          type="button"
+          [class.on]="isDarkTheme"
+          (click)="toggleTheme()"
+          [attr.aria-label]="isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'"
+        >
+          <span></span>
+          <b>{{ isDarkTheme ? 'Dark' : 'Light' }}</b>
+        </button>
+        <button type="button" aria-label="Close">x</button>
+      </div>
+    </header>
+
+    <section class="progress-rail" aria-label="Review progress">
+      <span [style.width.%]="completionPercent"></span>
+    </section>
+
+    @if (driverSummaries.length) {
+      <section class="driver-switcher package-switcher" aria-label="Driver selector">
+        @for (driver of driverSummaries; track driver.index) {
+          <button
+            class="driver-card"
+            type="button"
+            [class.active]="driver.index === activeDriverIndex"
+            (click)="selectDriver(driver.index)"
+          >
+            <span class="driver-number">{{ driver.index + 1 }}</span>
+            <span class="driver-main">
+              <strong>{{ driver.name }}</strong>
+              <small>{{ driver.license }}</small>
+            </span>
+            <span class="driver-meta">
+              <b>{{ driver.lowCount }} low</b>
+              <i>{{ driver.filledPercent }}% filled</i>
+              <em>{{ driver.averageConfidence }}% avg</em>
+            </span>
+            <span class="driver-progress" aria-hidden="true">
+              <span [style.width.%]="driver.averageConfidence"></span>
+            </span>
+          </button>
+        }
+      </section>
+    }
+
+    <section class="review-workbench">
+      <article class="document-viewer">
+        <div class="viewer-toolbar">
+          <button type="button">&lt;</button>
+          <strong>Page {{ selectedField.page || 1 }} / 5</strong>
+          <button type="button">&gt;</button>
+          <button type="button">-</button>
+          <strong>{{ pdfZoomPercent }}%</strong>
+          <button type="button">+</button>
+          <button type="button">Fit</button>
+          <button type="button">All</button>
+
+          <span class="toolbar-spacer"></span>
+          <span class="filter-chip low-chip">Low conf</span>
+          <span class="filter-chip medium-chip">Medium</span>
+          <span class="filter-chip accepted-chip">Accepted</span>
+          <span class="filter-chip rejected-chip">Rejected</span>
+        </div>
+
+        <div class="pdf-frame" #pdfFrame>
+          <div class="pdf-page-stage">
+            <canvas #pdfCanvas></canvas>
+            <div class="document-hotspot-layer" aria-label="Clickable document highlights">
+              @for (field of documentHotspots; track field.id) {
+                <button
+                  class="document-hotspot"
+                  type="button"
+                  [class.active]="field.id === selectedFieldId"
+                  [style.left.px]="hotspotLeft(field)"
+                  [style.top.px]="hotspotTop(field)"
+                  [style.width.px]="hotspotWidth(field)"
+                  [style.height.px]="hotspotHeight(field)"
+                  (click)="selectDocumentField(field)"
+                  [attr.aria-label]="'Select ' + field.label"
+                >
+                  <span>{{ field.label }}</span>
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="review-sidebar">
+        <nav class="review-tabs" aria-label="Review sections">
+          <button
+            type="button"
+            [class.active]="activeTab === 'driver'"
+            (click)="activeTab = 'driver'"
+          >
+            View Driver
+          </button>
+          <button
+            type="button"
+            [class.active]="activeTab === 'violations'"
+            (click)="activeTab = 'violations'"
+          >
+            Violations <span>{{ violationCount }}</span>
+          </button>
+          <button
+            type="button"
+            [class.active]="activeTab === 'validation'"
+            (click)="activeTab = 'validation'"
+          >
+            Validation <span>{{ validationCount }}</span>
+          </button>
+          <button
+            type="button"
+            [class.active]="activeTab === 'change-log'"
+            (click)="activeTab = 'change-log'"
+          >
+            Change Log <span>0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-body">
+        @if (activeTab === 'driver') {
+          <section class="active-field-card">
+            <div>
+              <span>Current focus</span>
+              <strong>{{ selectedField.label }}</strong>
+            </div>
+            <b [class.low-score]="selectedField.level === 'low'">{{ selectedField.confidence }}%</b>
+            <p>{{ selectedField.evidence }}</p>
+          </section>
+
+          <section class="sidebar-actions">
+            <button class="accept-high" type="button" (click)="batchAcceptHigh()">Accept High Confidence</button>
+            <button class="accept-all" type="button">Accept All Pending</button>
+          </section>
+
+          <section class="field-tools">
+            <input type="search" placeholder="Search fields..." />
+            <span>Confidence:</span>
+            <button class="active" type="button">AI</button>
+            <button type="button">Business</button>
+          </section>
+
+          <section class="queue-group low-group">
+            <button class="queue-title" type="button" (click)="lowGroupOpen = !lowGroupOpen">
+              <strong>Needs your review</strong>
+              <span>{{ lowFields.length }}</span>
+              <i class="chevron-icon" [class.open]="lowGroupOpen"></i>
+            </button>
+
+            @if (lowGroupOpen) {
+              <div class="queue-list">
+                @for (field of lowFields; track field.id) {
+                  <article
+                    class="queue-item"
+                    [class.active]="field.id === selectedFieldId"
+                    [attr.data-field-id]="field.id"
+                  >
+                    <button class="queue-summary review-field-summary" type="button" (click)="selectField(field)">
+                      <span class="field-title">{{ field.label }}</span>
+                      <span class="field-menu">•••</span>
+                      <span class="confidence-compare">
+                        <small>AI</small>
+                        <b><i [style.width.%]="field.confidence"></i></b>
+                        <em>Low Conf {{ field.confidence }}%</em>
+                        <small>BIZ</small>
+                        <b><i [style.width.%]="businessConfidence(field)"></i></b>
+                        <em>Low Conf {{ businessConfidence(field) }}%</em>
+                      </span>
+                      @if (field.status === 'editing') {
+                        <input
+                          #editValueInput
+                          class="inline-value-input"
+                          [(ngModel)]="field.value"
+                          (click)="$event.stopPropagation()"
+                        />
+                      } @else {
+                        <strong class="field-value">{{ field.value || '—' }}</strong>
+                      }
+                    </button>
+
+                    @if (field.status !== 'editing') {
+                      <div class="queue-actions compact-actions">
+                        <button class="accept-mini" type="button" (click)="acceptField(field)">Accept</button>
+                        <button class="edit-mini" type="button" (click)="editField(field)">Edit</button>
+                        <button class="reject-mini" type="button" (click)="rejectField(field)">Reject</button>
+                      </div>
+                    }
+
+                    @if (field.status === 'editing') {
+                      <div class="inline-edit-row">
+                        <select [(ngModel)]="selectedReason">
+                          @for (reason of reasons; track reason) {
+                            <option [value]="reason">{{ reason }}</option>
+                          }
+                        </select>
+                        <button class="accept-mini" type="button" (click)="acceptField(field)">Save</button>
+                        <button class="edit-mini" type="button" (click)="cancelEdit(field)">Cancel</button>
+                        <button class="reject-mini" type="button" (click)="rejectField(field)">Reject</button>
+                      </div>
+                    }
+                  </article>
+                }
+              </div>
+            }
+          </section>
+
+          <section class="queue-group high-group">
+            <button class="queue-title" type="button" (click)="highGroupOpen = !highGroupOpen">
+              <strong>High confidence - click to validate</strong>
+              <span>{{ highFields.length }}</span>
+              <i class="chevron-icon" [class.open]="highGroupOpen"></i>
+            </button>
+            @if (highGroupOpen) {
+              <div class="queue-list compact-list">
+                @for (field of highFields; track field.id) {
+                  <article class="queue-item high-confidence-item" [class.active]="field.id === selectedFieldId">
+                    <button class="queue-summary" type="button" (click)="selectField(field)">
+                      <strong>{{ field.value || field.label }}</strong>
+                      <small>{{ field.label }}</small>
+                      <span>{{ field.confidence }}%</span>
+                    </button>
+                  </article>
+                }
+              </div>
+            }
+          </section>
+
+          @for (section of detailSections; track section.id) {
+            <section class="detail-section">
+              <button class="detail-title" type="button" (click)="toggleDetailSection(section.id)">
+                <strong>{{ section.title }}</strong>
+                <span>{{ section.count }}</span>
+                <i class="chevron-icon" [class.open]="isDetailSectionOpen(section.id)"></i>
+              </button>
+
+              @if (isDetailSectionOpen(section.id)) {
+                <div class="detail-list">
+                  @if (section.summary) {
+                    <article class="section-summary-card">
+                      <strong>Summary</strong>
+                      <p>{{ section.summary }}</p>
+                    </article>
+                  }
+                  @for (item of section.items; track item.title + item.value + item.meta; let itemIndex = $index) {
+                    <article class="record-card">
+                      <button class="record-card-header" type="button" (click)="toggleDetailItem(section.id, itemIndex)">
+                        @if (item.badge) {
+                          <span class="status-badge">{{ item.badge }}</span>
+                        }
+                        <strong>{{ item.value }}</strong>
+                        @if (item.meta) {
+                          <small>{{ item.meta }}</small>
+                        }
+                        <i class="chevron-icon" [class.open]="isDetailItemOpen(section.id, itemIndex)"></i>
+                      </button>
+
+                      @if (isDetailItemOpen(section.id, itemIndex) && item.fields?.length) {
+                        <div class="record-grid">
+                          @for (field of item.fields; track field.label) {
+                            <div>
+                              <span>{{ field.label }}</span>
+                              <strong>{{ field.value }}</strong>
+                            </div>
+                          }
+                        </div>
+                      }
+                    </article>
+                  }
+                </div>
+              }
+            </section>
+          }
+        } @else if (activeTab === 'violations') {
+          <section class="violation-panel">
+            <article class="section-summary-card">
+              <strong>Summary</strong>
+              <p>{{ violationSummary || violationCount + ' violation record found for ' + activeDriverName + '.' }}</p>
+            </article>
+
+            @for (violation of violationItems; track violation.violationDate + violation.violationCode + violation.description; let violationIndex = $index) {
+              <article class="violation-card">
+                <button class="violation-card-header" type="button" (click)="toggleViolationItem(violationIndex)">
+                  <span class="viol-badge">{{ violation.type }}</span>
+                  <strong>{{ violation.violationDate || '—' }}</strong>
+                  @if (violation.violationCode) {
+                    <b>{{ violation.violationCode }}</b>
+                  }
+                  @if (violation.points) {
+                    <em>{{ violation.points }} pts</em>
+                  }
+                  <i class="chevron-icon" [class.open]="isViolationItemOpen(violationIndex)"></i>
+                </button>
+
+                @if (isViolationItemOpen(violationIndex)) {
+                <div class="record-grid">
+                  <div>
+                    <span>Violation Date</span>
+                    <strong>{{ violation.violationDate || '—' }}</strong>
+                  </div>
+                  <div>
+                    <span>Conviction Date</span>
+                    <strong>{{ violation.convictionDate || '—' }}</strong>
+                  </div>
+                  <div>
+                    <span>ST Code</span>
+                    <strong>{{ violation.stateCode || '—' }}</strong>
+                  </div>
+                  <div>
+                    <span>Location</span>
+                    <strong>{{ violation.location || '—' }}</strong>
+                  </div>
+                  <div>
+                    <span>Viol Code</span>
+                    <strong>{{ violation.violationCode || '—' }}</strong>
+                  </div>
+                  <div>
+                    <span>Speed</span>
+                    <strong>{{ violation.speed || '—' }}</strong>
+                  </div>
+                  <div>
+                    <span>Points</span>
+                    <strong>{{ violation.points || '—' }}</strong>
+                  </div>
+                </div>
+
+                <div class="description-box">
+                  <span>Description</span>
+                  <strong>{{ violation.description || '—' }}</strong>
+                </div>
+                }
+              </article>
+            } @empty {
+              <section class="empty-tab">
+                <h2>Violations</h2>
+                <p>No violation records found for {{ activeDriverName }}.</p>
+              </section>
+            }
+          </section>
+        } @else if (activeTab === 'validation') {
+          <section class="empty-tab">
+            <h2>Validation</h2>
+            <p>{{ validationCount }} rejected field requires follow-up.</p>
+          </section>
+        } @else {
+          <section class="empty-tab">
+            <h2>Change Log</h2>
+            <p>Reviewer changes will appear here.</p>
+          </section>
+        }
+        </div>
+      </aside>
+    </section>
+
+    <footer class="review-footer">
+      <button class="footer-cancel" type="button">Cancel</button>
+      <button class="footer-submit" type="button" (click)="openSubmitModal()">Confirm & Submit</button>
+    </footer>
+  </section>
+
+  @if (showSubmitModal) {
+    <section class="submit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+      <article class="submit-modal">
+        <h2 id="submit-title">Confirm Submission</h2>
+        <p class="submit-copy">
+          Review the summary below. Once submitted, the data will be passed back to Falcon for field population.
+        </p>
+
+        <dl class="submit-summary">
+          <div>
+            <dt>Drivers in document</dt>
+            <dd>{{ driverSummaries.length }}</dd>
+          </div>
+          <div>
+            <dt>Fields reviewed</dt>
+            <dd>{{ totalFields }}</dd>
+          </div>
+          <div class="accepted-row">
+            <dt>Accepted</dt>
+            <dd>{{ acceptedCount }}</dd>
+          </div>
+          <div class="edited-row">
+            <dt>Edited</dt>
+            <dd>{{ editedCount }}</dd>
+          </div>
+          <div class="rejected-row">
+            <dt>Rejected</dt>
+            <dd>{{ rejectedCount }}</dd>
+          </div>
+          <div class="pending-row">
+            <dt>Pending (unreviewed)</dt>
+            <dd>{{ pendingFields.length }}</dd>
+          </div>
+        </dl>
+
+        @if (pendingFields.length) {
+          <div class="submit-warning">
+            <strong>!</strong>
+            <span>{{ pendingFields.length }} fields still pending review. You can continue or submit now.</span>
+          </div>
+        }
+
+        @if (submittedToFalcon) {
+          <div class="submit-success">
+            <strong>Submitted to Falcon.</strong>
+            <span>The review payload is ready for Falcon integration.</span>
+          </div>
+        }
+
+        <footer class="submit-modal-actions">
+          <button class="footer-cancel" type="button" (click)="closeSubmitModal()">Back to Review</button>
+          <button class="footer-submit" type="button" (click)="submitToFalcon()">Submit to Falcon</button>
+        </footer>
+      </article>
+    </section>
+  }
+</main>

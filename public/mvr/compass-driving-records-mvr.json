@@ -1,0 +1,3615 @@
+{
+    "drivers": [
+        {
+            "File Name": {
+                "value": "COMPASS DRIVING RECORDS MVR.pdf",
+                "conf": "1.00"
+            },
+            "Order Date": {
+                "value": "03/21/2024",
+                "conf": "",
+                "line_id": "p1_l7",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l7",
+                    "polygon": [
+                        5.4438,
+                        1.5182,
+                        6.7761,
+                        1.5182,
+                        6.7761,
+                        1.6519,
+                        5.4438,
+                        1.6519
+                    ],
+                    "bbox": [
+                        5.4438,
+                        1.5182,
+                        6.7761,
+                        1.6519
+                    ],
+                    "unit": "inch",
+                    "class_name": "order_date",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "License Number": {
+                "value": "E201023007",
+                "conf": "",
+                "line_id": "p1_l20",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l20",
+                    "polygon": [
+                        5.1478,
+                        2.3394,
+                        5.7924,
+                        2.3394,
+                        5.7924,
+                        2.4492,
+                        5.1478,
+                        2.4492
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.3394,
+                        5.7924,
+                        2.4492
+                    ],
+                    "unit": "inch",
+                    "class_name": "license_number",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Given Name": {
+                "value": "MARVIN",
+                "conf": "",
+                "line_id": "p1_l22",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l22",
+                    "polygon": [
+                        5.1478,
+                        2.497,
+                        7.1486,
+                        2.497,
+                        7.1486,
+                        2.6163,
+                        5.1478,
+                        2.6163
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.497,
+                        7.1486,
+                        2.6163
+                    ],
+                    "unit": "inch",
+                    "class_name": "given_name",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Last Name": {
+                "value": "LEVIS MARTINEZ MARTINEZ",
+                "conf": "",
+                "line_id": "p1_l22",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l22",
+                    "polygon": [
+                        5.1478,
+                        2.497,
+                        7.1486,
+                        2.497,
+                        7.1486,
+                        2.6163,
+                        5.1478,
+                        2.6163
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.497,
+                        7.1486,
+                        2.6163
+                    ],
+                    "unit": "inch",
+                    "class_name": "last_name",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "State of Driver Record": {
+                "value": "Missouri",
+                "conf": "",
+                "line_id": "p1_l5",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l5",
+                    "polygon": [
+                        0.4202,
+                        1.5135,
+                        1.977,
+                        1.5182,
+                        1.977,
+                        1.6615,
+                        0.4202,
+                        1.6519
+                    ],
+                    "bbox": [
+                        0.4202,
+                        1.5135,
+                        1.977,
+                        1.6615
+                    ],
+                    "unit": "inch",
+                    "class_name": "state_of_driver_record",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Rec Type": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Driver Address": {
+                "value": "2334 JACKSON AVE",
+                "conf": "",
+                "line_id": "p1_l24",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l24",
+                    "polygon": [
+                        5.1478,
+                        2.6593,
+                        6.2031,
+                        2.6593,
+                        6.2031,
+                        2.7739,
+                        5.1478,
+                        2.7739
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.6593,
+                        6.2031,
+                        2.7739
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_address",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Driver City": {
+                "value": "KANSAS CITY",
+                "conf": "",
+                "line_id": "p1_l25",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l25",
+                    "polygon": [
+                        5.1478,
+                        2.8168,
+                        6.7093,
+                        2.8168,
+                        6.7093,
+                        2.9457,
+                        5.1478,
+                        2.941
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.8168,
+                        6.7093,
+                        2.9457
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_city",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Driver State": {
+                "value": "Missouri",
+                "conf": "",
+                "line_id": "p1_l25",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l25",
+                    "polygon": [
+                        5.1478,
+                        2.8168,
+                        6.7093,
+                        2.8168,
+                        6.7093,
+                        2.9457,
+                        5.1478,
+                        2.941
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.8168,
+                        6.7093,
+                        2.9457
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_state",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Driver ZIP": {
+                "value": "641274404",
+                "conf": "",
+                "line_id": "p1_l25",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l25",
+                    "polygon": [
+                        5.1478,
+                        2.8168,
+                        6.7093,
+                        2.8168,
+                        6.7093,
+                        2.9457,
+                        5.1478,
+                        2.941
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.8168,
+                        6.7093,
+                        2.9457
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_zip",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Sex": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Weight": {
+                "value": "185",
+                "conf": "",
+                "line_id": "p1_l35",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l35",
+                    "polygon": [
+                        0.4154,
+                        3.8051,
+                        1.1031,
+                        3.8051,
+                        1.1031,
+                        3.9245,
+                        0.4154,
+                        3.9293
+                    ],
+                    "bbox": [
+                        0.4154,
+                        3.8051,
+                        1.1031,
+                        3.9293
+                    ],
+                    "unit": "inch",
+                    "class_name": "weight",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Date of Birth": {
+                "value": "02/15/1982",
+                "conf": "",
+                "line_id": "p1_l31",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l31",
+                    "polygon": [
+                        2.6455,
+                        3.4805,
+                        3.2233,
+                        3.4805,
+                        3.2233,
+                        3.5903,
+                        2.6455,
+                        3.5903
+                    ],
+                    "bbox": [
+                        2.6455,
+                        3.4805,
+                        3.2233,
+                        3.5903
+                    ],
+                    "unit": "inch",
+                    "class_name": "date_of_birth",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Age": {
+                "value": "42",
+                "conf": "",
+                "line_id": "p1_l34",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l34",
+                    "polygon": [
+                        2.6455,
+                        3.6428,
+                        2.7935,
+                        3.6476,
+                        2.7888,
+                        3.7526,
+                        2.6407,
+                        3.7478
+                    ],
+                    "bbox": [
+                        2.6407,
+                        3.6428,
+                        2.7935,
+                        3.7526
+                    ],
+                    "unit": "inch",
+                    "class_name": "age",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Eye Color": {
+                "value": "BRN",
+                "conf": "",
+                "line_id": "p1_l29",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l29",
+                    "polygon": [
+                        0.893,
+                        3.4805,
+                        1.1508,
+                        3.4852,
+                        1.1508,
+                        3.5951,
+                        0.893,
+                        3.5855
+                    ],
+                    "bbox": [
+                        0.893,
+                        3.4805,
+                        1.1508,
+                        3.5951
+                    ],
+                    "unit": "inch",
+                    "class_name": "eye_color",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Height": {
+                "value": "5'8",
+                "conf": "",
+                "line_id": "p1_l32",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l32",
+                    "polygon": [
+                        0.4154,
+                        3.6428,
+                        1.0601,
+                        3.6428,
+                        1.0601,
+                        3.7622,
+                        0.4154,
+                        3.7669
+                    ],
+                    "bbox": [
+                        0.4154,
+                        3.6428,
+                        1.0601,
+                        3.7669
+                    ],
+                    "unit": "inch",
+                    "class_name": "height",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Hair Color": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Issue Date": {
+                "value": "07/06/2023",
+                "conf": "",
+                "line_id": "p1_l42",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l42",
+                    "polygon": [
+                        6.8287,
+                        3.3181,
+                        7.3969,
+                        3.3181,
+                        7.3969,
+                        3.4327,
+                        6.8287,
+                        3.4327
+                    ],
+                    "bbox": [
+                        6.8287,
+                        3.3181,
+                        7.3969,
+                        3.4327
+                    ],
+                    "unit": "inch",
+                    "class_name": "issue_date",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Expiration Date": {
+                "value": "02/15/2026",
+                "conf": "",
+                "line_id": "p1_l44",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l44",
+                    "polygon": [
+                        6.8239,
+                        3.4757,
+                        7.4065,
+                        3.4805,
+                        7.4017,
+                        3.5951,
+                        6.8239,
+                        3.5903
+                    ],
+                    "bbox": [
+                        6.8239,
+                        3.4757,
+                        7.4065,
+                        3.5951
+                    ],
+                    "unit": "inch",
+                    "class_name": "expiration_date",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "License Status": {
+                "value": "VALID",
+                "conf": "",
+                "line_id": "p1_l48",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l48",
+                    "polygon": [
+                        6.8239,
+                        3.8051,
+                        7.1534,
+                        3.8051,
+                        7.1534,
+                        3.9149,
+                        6.8239,
+                        3.9149
+                    ],
+                    "bbox": [
+                        6.8239,
+                        3.8051,
+                        7.1534,
+                        3.9149
+                    ],
+                    "unit": "inch",
+                    "class_name": "license_status",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Violations/Convictions Failure to Appear or Accidents": [
+                {
+                    "Type": {
+                        "value": "VIOL",
+                        "conf": "",
+                        "line_id": "p1_l80",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l80",
+                            "polygon": [
+                                2.5022,
+                                7.6341,
+                                4.7323,
+                                7.6341,
+                                4.7275,
+                                7.7582,
+                                2.5022,
+                                7.7582
+                            ],
+                            "bbox": [
+                                2.5022,
+                                7.6341,
+                                4.7323,
+                                7.7582
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Violation Date": {
+                        "value": "06/29/2007",
+                        "conf": "",
+                        "line_id": "p1_l80",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l80",
+                            "polygon": [
+                                2.5022,
+                                7.6341,
+                                4.7323,
+                                7.6341,
+                                4.7275,
+                                7.7582,
+                                2.5022,
+                                7.7582
+                            ],
+                            "bbox": [
+                                2.5022,
+                                7.6341,
+                                4.7323,
+                                7.7582
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_violation_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Conviction Date": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "St Code": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "Viol Code": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "Description": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "Speed": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "Location": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "Points": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    }
+                }
+            ],
+            "Suspensions": [],
+            "License Information": [
+                {
+                    "Type": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Issue Date": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Expiration Date": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Status": {
+                        "value": "VALID",
+                        "conf": "0.99"
+                    },
+                    "Class": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Endorsements": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Restrictions": {
+                        "value": "",
+                        "conf": "0.99"
+                    }
+                },
+                {
+                    "Type": {
+                        "value": "PERSONAL",
+                        "conf": "",
+                        "line_id": "p1_l50",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l50",
+                            "polygon": [
+                                0.3868,
+                                4.4592,
+                                1.4851,
+                                4.4592,
+                                1.4851,
+                                4.5738,
+                                0.3868,
+                                4.5786
+                            ],
+                            "bbox": [
+                                0.3868,
+                                4.4592,
+                                1.4851,
+                                4.5786
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Issue Date": {
+                        "value": "07/06/2023",
+                        "conf": "",
+                        "line_id": "p1_l52",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l52",
+                            "polygon": [
+                                3.5146,
+                                4.4592,
+                                4.4506,
+                                4.4592,
+                                4.4506,
+                                4.5786,
+                                3.5146,
+                                4.5786
+                            ],
+                            "bbox": [
+                                3.5146,
+                                4.4592,
+                                4.4506,
+                                4.5786
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_issue_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Expiration Date": {
+                        "value": "02/15/2026",
+                        "conf": "",
+                        "line_id": "p1_l53",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l53",
+                            "polygon": [
+                                4.6511,
+                                4.4592,
+                                5.6348,
+                                4.4592,
+                                5.6348,
+                                4.5786,
+                                4.6511,
+                                4.5833
+                            ],
+                            "bbox": [
+                                4.6511,
+                                4.4592,
+                                5.6348,
+                                4.5833
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_expiration_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Status": {
+                        "value": "VALID",
+                        "conf": "",
+                        "line_id": "p1_l54",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l54",
+                            "polygon": [
+                                6.0169,
+                                4.4592,
+                                6.757,
+                                4.4544,
+                                6.757,
+                                4.5738,
+                                6.0169,
+                                4.5786
+                            ],
+                            "bbox": [
+                                6.0169,
+                                4.4544,
+                                6.757,
+                                4.5786
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_status",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Class": {
+                        "value": "F",
+                        "conf": "",
+                        "line_id": "p1_l58",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l58",
+                            "polygon": [
+                                1.5329,
+                                4.5786,
+                                4.8994,
+                                4.5786,
+                                4.8994,
+                                4.6979,
+                                1.5329,
+                                4.6979
+                            ],
+                            "bbox": [
+                                1.5329,
+                                4.5786,
+                                4.8994,
+                                4.6979
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_class",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Endorsements": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    }
+                },
+                {
+                    "Type": {
+                        "value": "COMMERCIAL",
+                        "conf": "",
+                        "line_id": "p1_l59",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l59",
+                            "polygon": [
+                                0.3868,
+                                4.8268,
+                                1.6331,
+                                4.8268,
+                                1.6331,
+                                4.9366,
+                                0.3868,
+                                4.9414
+                            ],
+                            "bbox": [
+                                0.3868,
+                                4.8268,
+                                1.6331,
+                                4.9414
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Issue Date": {
+                        "value": "07/06/2023",
+                        "conf": "",
+                        "line_id": "p1_l63",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l63",
+                            "polygon": [
+                                3.5051,
+                                4.822,
+                                4.4506,
+                                4.822,
+                                4.4506,
+                                4.9366,
+                                3.5051,
+                                4.9414
+                            ],
+                            "bbox": [
+                                3.5051,
+                                4.822,
+                                4.4506,
+                                4.9414
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_issue_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Expiration Date": {
+                        "value": "02/15/2026",
+                        "conf": "",
+                        "line_id": "p1_l64",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l64",
+                            "polygon": [
+                                4.6511,
+                                4.8268,
+                                5.6396,
+                                4.822,
+                                5.6396,
+                                4.9414,
+                                4.6511,
+                                4.9462
+                            ],
+                            "bbox": [
+                                4.6511,
+                                4.822,
+                                5.6396,
+                                4.9462
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_expiration_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Status": {
+                        "value": "VALID",
+                        "conf": "",
+                        "line_id": "p1_l65",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l65",
+                            "polygon": [
+                                6.0169,
+                                4.822,
+                                6.7618,
+                                4.822,
+                                6.7618,
+                                4.9414,
+                                6.0169,
+                                4.9414
+                            ],
+                            "bbox": [
+                                6.0169,
+                                4.822,
+                                6.7618,
+                                4.9414
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_status",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Class": {
+                        "value": "A",
+                        "conf": "",
+                        "line_id": "p1_l61",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l61",
+                            "polygon": [
+                                1.5329,
+                                4.9414,
+                                6.0169,
+                                4.9414,
+                                6.0169,
+                                5.0608,
+                                1.5329,
+                                5.0655
+                            ],
+                            "bbox": [
+                                1.5329,
+                                4.9414,
+                                6.0169,
+                                5.0655
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_class",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Endorsements": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    }
+                }
+            ],
+            "CDL Medical Information": [
+                {
+                    "Self Certificate Type": {
+                        "value": "NON-EXCEPTED INTERSTATE",
+                        "conf": "",
+                        "line_id": "p1_l80",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l80",
+                            "polygon": [
+                                2.5022,
+                                7.6341,
+                                4.7323,
+                                7.6341,
+                                4.7275,
+                                7.7582,
+                                2.5022,
+                                7.7582
+                            ],
+                            "bbox": [
+                                2.5022,
+                                7.6341,
+                                4.7323,
+                                7.7582
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_self_certificate_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Issued Date": {
+                        "value": "10/06/2023",
+                        "conf": "",
+                        "line_id": "p1_l73",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l73",
+                            "polygon": [
+                                0.5921,
+                                7.7678,
+                                1.5472,
+                                7.7678,
+                                1.5472,
+                                7.8728,
+                                0.5921,
+                                7.8776
+                            ],
+                            "bbox": [
+                                0.5921,
+                                7.7678,
+                                1.5472,
+                                7.8776
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_issued_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Expiration Date": {
+                        "value": "10/06/2025",
+                        "conf": "",
+                        "line_id": "p1_l81",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l81",
+                            "polygon": [
+                                2.5022,
+                                7.7678,
+                                3.5098,
+                                7.763,
+                                3.5098,
+                                7.8776,
+                                2.5022,
+                                7.8872
+                            ],
+                            "bbox": [
+                                2.5022,
+                                7.763,
+                                3.5098,
+                                7.8872
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_expiration_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Status": {
+                        "value": "CERTIFIED",
+                        "conf": "",
+                        "line_id": "p1_l72",
+                        "source_llm": {
+                            "page": 1,
+                            "line_id": "p1_l72",
+                            "polygon": [
+                                0.5921,
+                                7.6437,
+                                1.8146,
+                                7.6437,
+                                1.8146,
+                                7.7535,
+                                0.5921,
+                                7.7535
+                            ],
+                            "bbox": [
+                                0.5921,
+                                7.6437,
+                                1.8146,
+                                7.7535
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_status",
+                            "match_type": "llm_embedded"
+                        }
+                    }
+                }
+            ],
+            "Miscellaneous State Data": {
+                "value": "PREVIOUS CDL CLASS: COMMERCIAL CLASS A",
+                "conf": "",
+                "line_id": "p1_l87",
+                "source_llm": {
+                    "page": 1,
+                    "line_id": "p1_l87",
+                    "polygon": [
+                        0.3916,
+                        9.4102,
+                        2.932,
+                        9.4102,
+                        2.932,
+                        9.5391,
+                        0.3916,
+                        9.5438
+                    ],
+                    "bbox": [
+                        0.3916,
+                        9.4102,
+                        2.932,
+                        9.5438
+                    ],
+                    "unit": "inch",
+                    "class_name": "miscellaneous_state_data",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Processed Date": {
+                "value": "04/22/2026",
+                "conf": "1.00"
+            },
+            "Years Of Experience": {
+                "value": 3,
+                "conf": "1.00"
+            },
+            "Highlighted PDF URL": {
+                "value": "https://fuwnewsubmissionuat.blob.core.windows.net/futuristic-uw-uat/media_4b2e88d0-3a46-46a8-b8ef-7c94cd427a9e/COMPASS_DRIVING_RECORDS_MVR_highlighted.pdf?se=2027-04-22T10%3A15%3A01Z&sp=r&sv=2026-02-06&sr=b&sig=SMiIdRMZUMI/CYfXZo2/7%2BlRkcD9S1FOQke72DYgyuw%3D",
+                "conf": 0.48
+            },
+            "File URL": {
+                "value": "https://fuwnewsubmissionuat.blob.core.windows.net/futuristic-uw-uat/media_4b2e88d0-3a46-46a8-b8ef-7c94cd427a9e/COMPASS_DRIVING_RECORDS_MVR.pdf?se=2027-04-22T10%3A14%3A53Z&sp=r&sv=2026-02-06&sr=b&sig=uj0WtYxPb8xMbm/sg6vugEeAsWQBSeLOkUEJf8Kwups%3D",
+                "conf": "1.00"
+            },
+            "License Information - Summary": {
+                "value": "(1) Class  () - VALID. Iss: , Exp:  | (2) Class F (PERSONAL) - VALID. Iss: 07/06/2023, Exp: 02/15/2026 | (3) Class A (COMMERCIAL) - VALID. Iss: 07/06/2023, Exp: 02/15/2026",
+                "conf": "1.00"
+            },
+            "Violations/Convictions Failure to Appear or Accidents - Summary": {
+                "value": "[06/29/2007] VIOL: ",
+                "conf": "1.00"
+            },
+            "Violations/Convictions Failure to Appear or Accidents - Count": {
+                "value": 1,
+                "conf": "1.00"
+            },
+            "Suspensions - Summary": {
+                "value": "",
+                "conf": "1.00"
+            },
+            "Suspensions - Count": {
+                "value": 0,
+                "conf": "1.00"
+            }
+        },
+        {
+            "File Name": {
+                "value": "COMPASS DRIVING RECORDS MVR.pdf",
+                "conf": "1.00"
+            },
+            "Order Date": {
+                "value": "03/21/2024",
+                "conf": "",
+                "line_id": "p2_l7",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l7",
+                    "polygon": [
+                        5.4438,
+                        1.5182,
+                        6.7761,
+                        1.5182,
+                        6.7761,
+                        1.6519,
+                        5.4438,
+                        1.6519
+                    ],
+                    "bbox": [
+                        5.4438,
+                        1.5182,
+                        6.7761,
+                        1.6519
+                    ],
+                    "unit": "inch",
+                    "class_name": "order_date",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "License Number": {
+                "value": "U201050018",
+                "conf": "",
+                "line_id": "p2_l20",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l20",
+                    "polygon": [
+                        5.1287,
+                        2.3012,
+                        5.8115,
+                        2.3108,
+                        5.8115,
+                        2.4779,
+                        5.1239,
+                        2.4683
+                    ],
+                    "bbox": [
+                        5.1239,
+                        2.3012,
+                        5.8115,
+                        2.4779
+                    ],
+                    "unit": "inch",
+                    "class_name": "license_number",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Given Name": {
+                "value": "DAN",
+                "conf": "",
+                "line_id": "p2_l22",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l22",
+                    "polygon": [
+                        5.143,
+                        2.497,
+                        6.3225,
+                        2.497,
+                        6.3225,
+                        2.6115,
+                        5.143,
+                        2.6163
+                    ],
+                    "bbox": [
+                        5.143,
+                        2.497,
+                        6.3225,
+                        2.6163
+                    ],
+                    "unit": "inch",
+                    "class_name": "given_name",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Last Name": {
+                "value": "BRYANT H ISLAS",
+                "conf": "",
+                "line_id": "p2_l22",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l22",
+                    "polygon": [
+                        5.143,
+                        2.497,
+                        6.3225,
+                        2.497,
+                        6.3225,
+                        2.6115,
+                        5.143,
+                        2.6163
+                    ],
+                    "bbox": [
+                        5.143,
+                        2.497,
+                        6.3225,
+                        2.6163
+                    ],
+                    "unit": "inch",
+                    "class_name": "last_name",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "State of Driver Record": {
+                "value": "Missouri",
+                "conf": "",
+                "line_id": "p2_l5",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l5",
+                    "polygon": [
+                        0.4202,
+                        1.5135,
+                        1.9722,
+                        1.5182,
+                        1.9722,
+                        1.6615,
+                        0.4202,
+                        1.6519
+                    ],
+                    "bbox": [
+                        0.4202,
+                        1.5135,
+                        1.9722,
+                        1.6615
+                    ],
+                    "unit": "inch",
+                    "class_name": "state_of_driver_record",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Rec Type": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Driver Address": {
+                "value": "106 S VERMONT",
+                "conf": "",
+                "line_id": "p2_l24",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l24",
+                    "polygon": [
+                        5.1525,
+                        2.6641,
+                        6.0407,
+                        2.6593,
+                        6.0407,
+                        2.7691,
+                        5.1525,
+                        2.7786
+                    ],
+                    "bbox": [
+                        5.1525,
+                        2.6593,
+                        6.0407,
+                        2.7786
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_address",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Driver City": {
+                "value": "SUGAR CREEK",
+                "conf": "",
+                "line_id": "p2_l25",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l25",
+                    "polygon": [
+                        5.1478,
+                        2.8168,
+                        6.5565,
+                        2.8168,
+                        6.5565,
+                        2.941,
+                        5.1478,
+                        2.9457
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.8168,
+                        6.5565,
+                        2.9457
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_city",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Driver State": {
+                "value": "Missouri",
+                "conf": "",
+                "line_id": "p2_l25",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l25",
+                    "polygon": [
+                        5.1478,
+                        2.8168,
+                        6.5565,
+                        2.8168,
+                        6.5565,
+                        2.941,
+                        5.1478,
+                        2.9457
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.8168,
+                        6.5565,
+                        2.9457
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_state",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Driver ZIP": {
+                "value": "64054",
+                "conf": "",
+                "line_id": "p2_l25",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l25",
+                    "polygon": [
+                        5.1478,
+                        2.8168,
+                        6.5565,
+                        2.8168,
+                        6.5565,
+                        2.941,
+                        5.1478,
+                        2.9457
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.8168,
+                        6.5565,
+                        2.9457
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_zip",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Sex": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Weight": {
+                "value": "250",
+                "conf": "",
+                "line_id": "p2_l35",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l35",
+                    "polygon": [
+                        0.4202,
+                        3.8099,
+                        1.0983,
+                        3.8099,
+                        1.0983,
+                        3.9245,
+                        0.4202,
+                        3.9293
+                    ],
+                    "bbox": [
+                        0.4202,
+                        3.8099,
+                        1.0983,
+                        3.9293
+                    ],
+                    "unit": "inch",
+                    "class_name": "weight",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Date of Birth": {
+                "value": "02/12/1991",
+                "conf": "",
+                "line_id": "p2_l31",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l31",
+                    "polygon": [
+                        2.6455,
+                        3.4805,
+                        3.2138,
+                        3.4805,
+                        3.2138,
+                        3.5903,
+                        2.6455,
+                        3.5903
+                    ],
+                    "bbox": [
+                        2.6455,
+                        3.4805,
+                        3.2138,
+                        3.5903
+                    ],
+                    "unit": "inch",
+                    "class_name": "date_of_birth",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Age": {
+                "value": "33",
+                "conf": "",
+                "line_id": "p2_l34",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l34",
+                    "polygon": [
+                        2.6407,
+                        3.6428,
+                        2.7888,
+                        3.6476,
+                        2.7888,
+                        3.7526,
+                        2.6407,
+                        3.7478
+                    ],
+                    "bbox": [
+                        2.6407,
+                        3.6428,
+                        2.7888,
+                        3.7526
+                    ],
+                    "unit": "inch",
+                    "class_name": "age",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Eye Color": {
+                "value": "BRN",
+                "conf": "",
+                "line_id": "p2_l29",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l29",
+                    "polygon": [
+                        0.893,
+                        3.4805,
+                        1.1508,
+                        3.4852,
+                        1.1508,
+                        3.5951,
+                        0.8882,
+                        3.5855
+                    ],
+                    "bbox": [
+                        0.8882,
+                        3.4805,
+                        1.1508,
+                        3.5951
+                    ],
+                    "unit": "inch",
+                    "class_name": "eye_color",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Height": {
+                "value": "6'2",
+                "conf": "",
+                "line_id": "p2_l32",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l32",
+                    "polygon": [
+                        0.4154,
+                        3.6476,
+                        1.0601,
+                        3.6428,
+                        1.0649,
+                        3.7622,
+                        0.4154,
+                        3.7669
+                    ],
+                    "bbox": [
+                        0.4154,
+                        3.6428,
+                        1.0649,
+                        3.7669
+                    ],
+                    "unit": "inch",
+                    "class_name": "height",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Hair Color": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Issue Date": {
+                "value": "02/12/2019",
+                "conf": "",
+                "line_id": "p2_l43",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l43",
+                    "polygon": [
+                        6.8287,
+                        3.3181,
+                        7.3969,
+                        3.3181,
+                        7.3969,
+                        3.4327,
+                        6.8287,
+                        3.4327
+                    ],
+                    "bbox": [
+                        6.8287,
+                        3.3181,
+                        7.3969,
+                        3.4327
+                    ],
+                    "unit": "inch",
+                    "class_name": "issue_date",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Expiration Date": {
+                "value": "02/12/2025",
+                "conf": "",
+                "line_id": "p2_l45",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l45",
+                    "polygon": [
+                        6.8239,
+                        3.4757,
+                        7.4017,
+                        3.4852,
+                        7.4017,
+                        3.5951,
+                        6.8239,
+                        3.5903
+                    ],
+                    "bbox": [
+                        6.8239,
+                        3.4757,
+                        7.4017,
+                        3.5951
+                    ],
+                    "unit": "inch",
+                    "class_name": "expiration_date",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "License Status": {
+                "value": "VALID",
+                "conf": "",
+                "line_id": "p2_l49",
+                "source_llm": {
+                    "page": 2,
+                    "line_id": "p2_l49",
+                    "polygon": [
+                        6.8239,
+                        3.8051,
+                        7.1581,
+                        3.8051,
+                        7.1581,
+                        3.9149,
+                        6.8239,
+                        3.9197
+                    ],
+                    "bbox": [
+                        6.8239,
+                        3.8051,
+                        7.1581,
+                        3.9197
+                    ],
+                    "unit": "inch",
+                    "class_name": "license_status",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Violations/Convictions Failure to Appear or Accidents": [
+                {
+                    "Type": {
+                        "value": "VIOL",
+                        "conf": "",
+                        "line_id": "p2_l80",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l80",
+                            "polygon": [
+                                0.4202,
+                                6.579,
+                                1.3753,
+                                6.579,
+                                1.3753,
+                                6.6984,
+                                0.4202,
+                                6.6984
+                            ],
+                            "bbox": [
+                                0.4202,
+                                6.579,
+                                1.3753,
+                                6.6984
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Violation Date": {
+                        "value": "06/29/2007",
+                        "conf": "",
+                        "line_id": "p2_l80",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l80",
+                            "polygon": [
+                                0.4202,
+                                6.579,
+                                1.3753,
+                                6.579,
+                                1.3753,
+                                6.6984,
+                                0.4202,
+                                6.6984
+                            ],
+                            "bbox": [
+                                0.4202,
+                                6.579,
+                                1.3753,
+                                6.6984
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_violation_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Conviction Date": {
+                        "value": "10/01/2007",
+                        "conf": "",
+                        "line_id": "p2_l81",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l81",
+                            "polygon": [
+                                1.5902,
+                                6.5838,
+                                2.1632,
+                                6.5838,
+                                2.1632,
+                                6.6984,
+                                1.5854,
+                                6.6984
+                            ],
+                            "bbox": [
+                                1.5854,
+                                6.5838,
+                                2.1632,
+                                6.6984
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_conviction_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "St Code": {
+                        "value": "Missouri",
+                        "conf": "",
+                        "line_id": "p2_l82",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l82",
+                            "polygon": [
+                                2.3065,
+                                6.5838,
+                                2.507,
+                                6.5885,
+                                2.5022,
+                                6.6888,
+                                2.3065,
+                                6.6888
+                            ],
+                            "bbox": [
+                                2.3065,
+                                6.5838,
+                                2.507,
+                                6.6888
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_st_code",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Viol Code": {
+                        "value": "3022",
+                        "conf": "",
+                        "line_id": "p2_l83",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l83",
+                            "polygon": [
+                                3.5051,
+                                6.5885,
+                                3.7725,
+                                6.5885,
+                                3.7677,
+                                6.6936,
+                                3.5051,
+                                6.6888
+                            ],
+                            "bbox": [
+                                3.5051,
+                                6.5885,
+                                3.7725,
+                                6.6936
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_viol_code",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Description": {
+                        "value": "B51 NO DRIVER LICENSE",
+                        "conf": "",
+                        "line_id": "p2_l84",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l84",
+                            "polygon": [
+                                4.2834,
+                                6.5742,
+                                5.6969,
+                                6.5742,
+                                5.6969,
+                                6.6984,
+                                4.2834,
+                                6.6984
+                            ],
+                            "bbox": [
+                                4.2834,
+                                6.5742,
+                                5.6969,
+                                6.6984
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_description",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Speed": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "Location": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "Points": {
+                        "value": "2",
+                        "conf": "",
+                        "line_id": "p2_l85",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l85",
+                            "polygon": [
+                                7.7646,
+                                6.5933,
+                                7.8362,
+                                6.6029,
+                                7.8315,
+                                6.6888,
+                                7.7598,
+                                6.684
+                            ],
+                            "bbox": [
+                                7.7598,
+                                6.5933,
+                                7.8362,
+                                6.6888
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_points",
+                            "match_type": "llm_embedded"
+                        }
+                    }
+                }
+            ],
+            "Suspensions": [
+                {
+                    "Action": {
+                        "value": "SUSP",
+                        "conf": "",
+                        "line_id": "p2_l102",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l102",
+                            "polygon": [
+                                0.382,
+                                8.5508,
+                                0.7067,
+                                8.5508,
+                                0.702,
+                                8.6654,
+                                0.382,
+                                8.6654
+                            ],
+                            "bbox": [
+                                0.382,
+                                8.5508,
+                                0.7067,
+                                8.6654
+                            ],
+                            "unit": "inch",
+                            "class_name": "suspensions_0_action",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Order Date": {
+                        "value": "09/14/2007",
+                        "conf": "",
+                        "line_id": "p2_l103",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l103",
+                            "polygon": [
+                                1.8194,
+                                8.5508,
+                                2.3924,
+                                8.5508,
+                                2.3924,
+                                8.6701,
+                                1.8194,
+                                8.6701
+                            ],
+                            "bbox": [
+                                1.8194,
+                                8.5508,
+                                2.3924,
+                                8.6701
+                            ],
+                            "unit": "inch",
+                            "class_name": "suspensions_0_order_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Effective Date": {
+                        "value": "10/25/2007",
+                        "conf": "",
+                        "line_id": "p2_l104",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l104",
+                            "polygon": [
+                                3.4334,
+                                8.5556,
+                                3.9969,
+                                8.5556,
+                                3.9969,
+                                8.6654,
+                                3.4334,
+                                8.6654
+                            ],
+                            "bbox": [
+                                3.4334,
+                                8.5556,
+                                3.9969,
+                                8.6654
+                            ],
+                            "unit": "inch",
+                            "class_name": "suspensions_0_effective_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Clear Date": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "End Date": {
+                        "value": "SUSPENSION",
+                        "conf": "",
+                        "line_id": "p2_l105",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l105",
+                            "polygon": [
+                                5.6062,
+                                8.546,
+                                6.3511,
+                                8.546,
+                                6.3511,
+                                8.6654,
+                                5.6062,
+                                8.6654
+                            ],
+                            "bbox": [
+                                5.6062,
+                                8.546,
+                                6.3511,
+                                8.6654
+                            ],
+                            "unit": "inch",
+                            "class_name": "suspensions_0_end_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Code": {
+                        "value": "FA02",
+                        "conf": "",
+                        "line_id": "p2_l106",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l106",
+                            "polygon": [
+                                4.6034,
+                                8.6749,
+                                4.8899,
+                                8.6797,
+                                4.8851,
+                                8.7847,
+                                4.6034,
+                                8.7799
+                            ],
+                            "bbox": [
+                                4.6034,
+                                8.6749,
+                                4.8899,
+                                8.7847
+                            ],
+                            "unit": "inch",
+                            "class_name": "suspensions_0_code",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "AVD Code": {
+                        "value": "D56",
+                        "conf": "",
+                        "line_id": "p2_l107",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l107",
+                            "polygon": [
+                                5.2576,
+                                8.6797,
+                                5.482,
+                                8.6749,
+                                5.482,
+                                8.7847,
+                                5.2576,
+                                8.7799
+                            ],
+                            "bbox": [
+                                5.2576,
+                                8.6749,
+                                5.482,
+                                8.7847
+                            ],
+                            "unit": "inch",
+                            "class_name": "suspensions_0_avd_code",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Description": {
+                        "value": "INSTATE FAILURE TO APPEAR SUSPENSION",
+                        "conf": "",
+                        "line_id": "p2_l108",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l108",
+                            "polygon": [
+                                5.6348,
+                                8.6654,
+                                8.0225,
+                                8.6654,
+                                8.0225,
+                                8.7847,
+                                5.6348,
+                                8.7895
+                            ],
+                            "bbox": [
+                                5.6348,
+                                8.6654,
+                                8.0225,
+                                8.7895
+                            ],
+                            "unit": "inch",
+                            "class_name": "suspensions_0_description",
+                            "match_type": "llm_embedded"
+                        }
+                    }
+                }
+            ],
+            "License Information": [
+                {
+                    "Type": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Issue Date": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Expiration Date": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Status": {
+                        "value": "VALID",
+                        "conf": "0.99"
+                    },
+                    "Class": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Endorsements": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Restrictions": {
+                        "value": "",
+                        "conf": "0.99"
+                    }
+                },
+                {
+                    "Type": {
+                        "value": "PERSONAL",
+                        "conf": "",
+                        "line_id": "p2_l51",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l51",
+                            "polygon": [
+                                0.382,
+                                4.4592,
+                                1.4899,
+                                4.4592,
+                                1.4899,
+                                4.5738,
+                                0.382,
+                                4.5786
+                            ],
+                            "bbox": [
+                                0.382,
+                                4.4592,
+                                1.4899,
+                                4.5786
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Issue Date": {
+                        "value": "02/12/2019",
+                        "conf": "",
+                        "line_id": "p2_l53",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l53",
+                            "polygon": [
+                                3.5146,
+                                4.4592,
+                                4.4506,
+                                4.4544,
+                                4.4506,
+                                4.5738,
+                                3.5146,
+                                4.5786
+                            ],
+                            "bbox": [
+                                3.5146,
+                                4.4544,
+                                4.4506,
+                                4.5786
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_issue_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Expiration Date": {
+                        "value": "02/12/2025",
+                        "conf": "",
+                        "line_id": "p2_l54",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l54",
+                            "polygon": [
+                                4.6511,
+                                4.4592,
+                                5.6396,
+                                4.4544,
+                                5.6444,
+                                4.5786,
+                                4.6511,
+                                4.5833
+                            ],
+                            "bbox": [
+                                4.6511,
+                                4.4544,
+                                5.6444,
+                                4.5833
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_expiration_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Status": {
+                        "value": "VALID",
+                        "conf": "",
+                        "line_id": "p2_l55",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l55",
+                            "polygon": [
+                                6.0169,
+                                4.4592,
+                                6.757,
+                                4.4592,
+                                6.757,
+                                4.5786,
+                                6.0169,
+                                4.5786
+                            ],
+                            "bbox": [
+                                6.0169,
+                                4.4592,
+                                6.757,
+                                4.5786
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_status",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Class": {
+                        "value": "F",
+                        "conf": "",
+                        "line_id": "p2_l57",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l57",
+                            "polygon": [
+                                1.5281,
+                                4.5786,
+                                4.9042,
+                                4.5786,
+                                4.9042,
+                                4.6979,
+                                1.5281,
+                                4.6979
+                            ],
+                            "bbox": [
+                                1.5281,
+                                4.5786,
+                                4.9042,
+                                4.6979
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_class",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Endorsements": {
+                        "value": "RENEWAL ISSUE",
+                        "conf": "",
+                        "line_id": "p2_l59",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l59",
+                            "polygon": [
+                                1.9197,
+                                4.7027,
+                                2.8461,
+                                4.7027,
+                                2.8461,
+                                4.8173,
+                                1.9197,
+                                4.8173
+                            ],
+                            "bbox": [
+                                1.9197,
+                                4.7027,
+                                2.8461,
+                                4.8173
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_endorsements",
+                            "match_type": "llm_embedded"
+                        }
+                    }
+                },
+                {
+                    "Type": {
+                        "value": "COMMERCIAL",
+                        "conf": "",
+                        "line_id": "p2_l60",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l60",
+                            "polygon": [
+                                0.3868,
+                                4.8268,
+                                1.6331,
+                                4.8268,
+                                1.6331,
+                                4.9366,
+                                0.3868,
+                                4.9414
+                            ],
+                            "bbox": [
+                                0.3868,
+                                4.8268,
+                                1.6331,
+                                4.9414
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Issue Date": {
+                        "value": "02/12/2019",
+                        "conf": "",
+                        "line_id": "p2_l62",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l62",
+                            "polygon": [
+                                3.5146,
+                                4.8268,
+                                4.4506,
+                                4.822,
+                                4.4506,
+                                4.9414,
+                                3.5146,
+                                4.9414
+                            ],
+                            "bbox": [
+                                3.5146,
+                                4.822,
+                                4.4506,
+                                4.9414
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_issue_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Expiration Date": {
+                        "value": "02/12/2025",
+                        "conf": "",
+                        "line_id": "p2_l63",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l63",
+                            "polygon": [
+                                4.6463,
+                                4.8268,
+                                5.6396,
+                                4.822,
+                                5.6444,
+                                4.9414,
+                                4.6463,
+                                4.9462
+                            ],
+                            "bbox": [
+                                4.6463,
+                                4.822,
+                                5.6444,
+                                4.9462
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_expiration_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Status": {
+                        "value": "VALID",
+                        "conf": "",
+                        "line_id": "p2_l64",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l64",
+                            "polygon": [
+                                6.0169,
+                                4.8268,
+                                6.757,
+                                4.822,
+                                6.757,
+                                4.9366,
+                                6.0169,
+                                4.9414
+                            ],
+                            "bbox": [
+                                6.0169,
+                                4.822,
+                                6.757,
+                                4.9414
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_status",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Class": {
+                        "value": "A",
+                        "conf": "",
+                        "line_id": "p2_l66",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l66",
+                            "polygon": [
+                                1.5424,
+                                4.9414,
+                                6.0169,
+                                4.9414,
+                                6.0169,
+                                5.0608,
+                                1.5424,
+                                5.0655
+                            ],
+                            "bbox": [
+                                1.5424,
+                                4.9414,
+                                6.0169,
+                                5.0655
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_1_class",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Endorsements": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    }
+                }
+            ],
+            "CDL Medical Information": [
+                {
+                    "Self Certificate Type": {
+                        "value": "NON-EXCEPTED INTERSTATE",
+                        "conf": "",
+                        "line_id": "p2_l118",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l118",
+                            "polygon": [
+                                2.507,
+                                10.2648,
+                                4.7323,
+                                10.2648,
+                                4.7323,
+                                10.3841,
+                                2.507,
+                                10.3889
+                            ],
+                            "bbox": [
+                                2.507,
+                                10.2648,
+                                4.7323,
+                                10.3889
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_self_certificate_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Issued Date": {
+                        "value": "12/11/2023",
+                        "conf": "",
+                        "line_id": "p2_l117",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l117",
+                            "polygon": [
+                                0.5921,
+                                10.3937,
+                                1.5424,
+                                10.3889,
+                                1.5424,
+                                10.5035,
+                                0.5921,
+                                10.5082
+                            ],
+                            "bbox": [
+                                0.5921,
+                                10.3889,
+                                1.5424,
+                                10.5082
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_issued_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Expiration Date": {
+                        "value": "04/11/2024",
+                        "conf": "",
+                        "line_id": "p2_l119",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l119",
+                            "polygon": [
+                                2.5022,
+                                10.3937,
+                                3.5051,
+                                10.3889,
+                                3.5051,
+                                10.5082,
+                                2.5022,
+                                10.5178
+                            ],
+                            "bbox": [
+                                2.5022,
+                                10.3889,
+                                3.5051,
+                                10.5178
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_expiration_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Status": {
+                        "value": "CERTIFIED",
+                        "conf": "",
+                        "line_id": "p2_l116",
+                        "source_llm": {
+                            "page": 2,
+                            "line_id": "p2_l116",
+                            "polygon": [
+                                0.5921,
+                                10.2695,
+                                1.8051,
+                                10.2648,
+                                1.8051,
+                                10.3841,
+                                0.5921,
+                                10.3841
+                            ],
+                            "bbox": [
+                                0.5921,
+                                10.2648,
+                                1.8051,
+                                10.3841
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_status",
+                            "match_type": "llm_embedded"
+                        }
+                    }
+                }
+            ],
+            "Miscellaneous State Data": {
+                "value": "PREVIOUS CDL CLASS: COMMERCIAL CLASS A ID CARD ISSUED: 7/23/2012 EXPIRED: 2/12/2014",
+                "conf": "",
+                "line_id": "p3_l12",
+                "source_llm": {
+                    "page": 3,
+                    "line_id": "p3_l12",
+                    "polygon": [
+                        0.3868,
+                        2.0482,
+                        2.932,
+                        2.0482,
+                        2.932,
+                        2.1675,
+                        0.3868,
+                        2.1675
+                    ],
+                    "bbox": [
+                        0.3868,
+                        2.0482,
+                        2.932,
+                        2.1675
+                    ],
+                    "unit": "inch",
+                    "class_name": "miscellaneous_state_data",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Processed Date": {
+                "value": "04/22/2026",
+                "conf": "1.00"
+            },
+            "Years Of Experience": {
+                "value": 7,
+                "conf": "1.00"
+            },
+            "Highlighted PDF URL": {
+                "value": "https://fuwnewsubmissionuat.blob.core.windows.net/futuristic-uw-uat/media_4b2e88d0-3a46-46a8-b8ef-7c94cd427a9e/COMPASS_DRIVING_RECORDS_MVR_highlighted.pdf?se=2027-04-22T10%3A15%3A01Z&sp=r&sv=2026-02-06&sr=b&sig=SMiIdRMZUMI/CYfXZo2/7%2BlRkcD9S1FOQke72DYgyuw%3D",
+                "conf": 0.48
+            },
+            "File URL": {
+                "value": "https://fuwnewsubmissionuat.blob.core.windows.net/futuristic-uw-uat/media_4b2e88d0-3a46-46a8-b8ef-7c94cd427a9e/COMPASS_DRIVING_RECORDS_MVR.pdf?se=2027-04-22T10%3A14%3A56Z&sp=r&sv=2026-02-06&sr=b&sig=nQ1PDt8EfmCFkaWdj3PXGHslJkp8vNLoB7DU6Oj6IPI%3D",
+                "conf": "1.00"
+            },
+            "License Information - Summary": {
+                "value": "(1) Class  () - VALID. Iss: , Exp:  | (2) Class F (PERSONAL) - VALID. Iss: 02/12/2019, Exp: 02/12/2025, Endorse: RENEWAL ISSUE | (3) Class A (COMMERCIAL) - VALID. Iss: 02/12/2019, Exp: 02/12/2025",
+                "conf": "1.00"
+            },
+            "Violations/Convictions Failure to Appear or Accidents - Summary": {
+                "value": "[06/29/2007] VIOL: B51 NO DRIVER LICENSE (Conv: 10/01/2007) (Code: 3022) (State: Missouri) (Pts: 2)",
+                "conf": "1.00"
+            },
+            "Violations/Convictions Failure to Appear or Accidents - Count": {
+                "value": 1,
+                "conf": "1.00"
+            },
+            "Suspensions - Summary": {
+                "value": "[10/25/2007] SUSP: INSTATE FAILURE TO APPEAR SUSPENSION (Ord: 09/14/2007) (End: SUSPENSION) (Code: FA02) (AVD: D56)",
+                "conf": "1.00"
+            },
+            "Suspensions - Count": {
+                "value": 1,
+                "conf": "1.00"
+            }
+        },
+        {
+            "File Name": {
+                "value": "COMPASS DRIVING RECORDS MVR.pdf",
+                "conf": "1.00"
+            },
+            "Order Date": {
+                "value": "03/21/2024",
+                "conf": "",
+                "line_id": "p4_l7",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l7",
+                    "polygon": [
+                        5.4438,
+                        1.5182,
+                        6.7761,
+                        1.5182,
+                        6.7761,
+                        1.6519,
+                        5.4438,
+                        1.6567
+                    ],
+                    "bbox": [
+                        5.4438,
+                        1.5182,
+                        6.7761,
+                        1.6567
+                    ],
+                    "unit": "inch",
+                    "class_name": "order_date",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "License Number": {
+                "value": "S662000641910",
+                "conf": "",
+                "line_id": "p4_l20",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l20",
+                    "polygon": [
+                        5.1478,
+                        2.3394,
+                        5.9739,
+                        2.3346,
+                        5.9739,
+                        2.4492,
+                        5.1478,
+                        2.4492
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.3346,
+                        5.9739,
+                        2.4492
+                    ],
+                    "unit": "inch",
+                    "class_name": "license_number",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Given Name": {
+                "value": "ALEXIS",
+                "conf": "",
+                "line_id": "p4_l22",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l22",
+                    "polygon": [
+                        5.1382,
+                        2.497,
+                        6.2843,
+                        2.497,
+                        6.2843,
+                        2.6163,
+                        5.1382,
+                        2.6163
+                    ],
+                    "bbox": [
+                        5.1382,
+                        2.497,
+                        6.2843,
+                        2.6163
+                    ],
+                    "unit": "inch",
+                    "class_name": "given_name",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Last Name": {
+                "value": "SERA REYES",
+                "conf": "",
+                "line_id": "p4_l22",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l22",
+                    "polygon": [
+                        5.1382,
+                        2.497,
+                        6.2843,
+                        2.497,
+                        6.2843,
+                        2.6163,
+                        5.1382,
+                        2.6163
+                    ],
+                    "bbox": [
+                        5.1382,
+                        2.497,
+                        6.2843,
+                        2.6163
+                    ],
+                    "unit": "inch",
+                    "class_name": "last_name",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "State of Driver Record": {
+                "value": "Florida",
+                "conf": "",
+                "line_id": "p4_l5",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l5",
+                    "polygon": [
+                        0.4202,
+                        1.5135,
+                        1.9244,
+                        1.5182,
+                        1.9197,
+                        1.6615,
+                        0.4202,
+                        1.6519
+                    ],
+                    "bbox": [
+                        0.4202,
+                        1.5135,
+                        1.9244,
+                        1.6615
+                    ],
+                    "unit": "inch",
+                    "class_name": "state_of_driver_record",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Rec Type": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Driver Address": {
+                "value": "12506 SW 112TH TER",
+                "conf": "",
+                "line_id": "p4_l23",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l23",
+                    "polygon": [
+                        4.5222,
+                        2.6641,
+                        5.0331,
+                        2.6641,
+                        5.0331,
+                        2.7786,
+                        4.5222,
+                        2.7739
+                    ],
+                    "bbox": [
+                        4.5222,
+                        2.6641,
+                        5.0331,
+                        2.7786
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_address",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Driver City": {
+                "value": "MIAMI",
+                "conf": "",
+                "line_id": "p4_l25",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l25",
+                    "polygon": [
+                        5.1478,
+                        2.8216,
+                        6.0169,
+                        2.8216,
+                        6.0169,
+                        2.9362,
+                        5.1478,
+                        2.941
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.8216,
+                        6.0169,
+                        2.941
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_city",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Driver State": {
+                "value": "Florida",
+                "conf": "",
+                "line_id": "p4_l25",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l25",
+                    "polygon": [
+                        5.1478,
+                        2.8216,
+                        6.0169,
+                        2.8216,
+                        6.0169,
+                        2.9362,
+                        5.1478,
+                        2.941
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.8216,
+                        6.0169,
+                        2.941
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_state",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Driver ZIP": {
+                "value": "33186",
+                "conf": "",
+                "line_id": "p4_l25",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l25",
+                    "polygon": [
+                        5.1478,
+                        2.8216,
+                        6.0169,
+                        2.8216,
+                        6.0169,
+                        2.9362,
+                        5.1478,
+                        2.941
+                    ],
+                    "bbox": [
+                        5.1478,
+                        2.8216,
+                        6.0169,
+                        2.941
+                    ],
+                    "unit": "inch",
+                    "class_name": "driver_zip",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Sex": {
+                "value": "M",
+                "conf": "",
+                "line_id": "p4_l27",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l27",
+                    "polygon": [
+                        2.1441,
+                        3.3181,
+                        2.9702,
+                        3.3181,
+                        2.9702,
+                        3.4327,
+                        2.1441,
+                        3.4327
+                    ],
+                    "bbox": [
+                        2.1441,
+                        3.3181,
+                        2.9702,
+                        3.4327
+                    ],
+                    "unit": "inch",
+                    "class_name": "sex",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Weight": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Date of Birth": {
+                "value": "05/31/1964",
+                "conf": "",
+                "line_id": "p4_l30",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l30",
+                    "polygon": [
+                        2.6455,
+                        3.4805,
+                        3.2281,
+                        3.4757,
+                        3.2281,
+                        3.5903,
+                        2.6455,
+                        3.5951
+                    ],
+                    "bbox": [
+                        2.6455,
+                        3.4757,
+                        3.2281,
+                        3.5951
+                    ],
+                    "unit": "inch",
+                    "class_name": "date_of_birth",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Age": {
+                "value": "59",
+                "conf": "",
+                "line_id": "p4_l34",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l34",
+                    "polygon": [
+                        2.6503,
+                        3.6428,
+                        2.7888,
+                        3.6476,
+                        2.784,
+                        3.7526,
+                        2.6455,
+                        3.7478
+                    ],
+                    "bbox": [
+                        2.6455,
+                        3.6428,
+                        2.7888,
+                        3.7526
+                    ],
+                    "unit": "inch",
+                    "class_name": "age",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Eye Color": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Height": {
+                "value": "5'9",
+                "conf": "",
+                "line_id": "p4_l31",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l31",
+                    "polygon": [
+                        0.4154,
+                        3.6476,
+                        1.0601,
+                        3.6428,
+                        1.0601,
+                        3.7622,
+                        0.4154,
+                        3.7669
+                    ],
+                    "bbox": [
+                        0.4154,
+                        3.6428,
+                        1.0601,
+                        3.7669
+                    ],
+                    "unit": "inch",
+                    "class_name": "height",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Hair Color": {
+                "value": "",
+                "conf": "",
+                "line_id": null
+            },
+            "Issue Date": {
+                "value": "11/02/2023",
+                "conf": "",
+                "line_id": "p4_l42",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l42",
+                    "polygon": [
+                        6.8334,
+                        3.3229,
+                        7.3921,
+                        3.3229,
+                        7.3921,
+                        3.4327,
+                        6.8334,
+                        3.4327
+                    ],
+                    "bbox": [
+                        6.8334,
+                        3.3229,
+                        7.3921,
+                        3.4327
+                    ],
+                    "unit": "inch",
+                    "class_name": "issue_date",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Expiration Date": {
+                "value": "05/31/2031",
+                "conf": "",
+                "line_id": "p4_l44",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l44",
+                    "polygon": [
+                        6.8287,
+                        3.4805,
+                        7.4017,
+                        3.4805,
+                        7.4017,
+                        3.5951,
+                        6.8287,
+                        3.5903
+                    ],
+                    "bbox": [
+                        6.8287,
+                        3.4805,
+                        7.4017,
+                        3.5951
+                    ],
+                    "unit": "inch",
+                    "class_name": "expiration_date",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "License Status": {
+                "value": "VALID",
+                "conf": "",
+                "line_id": "p4_l48",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l48",
+                    "polygon": [
+                        6.8239,
+                        3.8099,
+                        7.1534,
+                        3.8051,
+                        7.1534,
+                        3.9149,
+                        6.8239,
+                        3.9149
+                    ],
+                    "bbox": [
+                        6.8239,
+                        3.8051,
+                        7.1534,
+                        3.9149
+                    ],
+                    "unit": "inch",
+                    "class_name": "license_status",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Violations/Convictions Failure to Appear or Accidents": [
+                {
+                    "Type": {
+                        "value": "OSVIOL",
+                        "conf": "",
+                        "line_id": "p4_l77",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l77",
+                            "polygon": [
+                                0.4154,
+                                6.579,
+                                1.4469,
+                                6.579,
+                                1.4469,
+                                6.7031,
+                                0.4154,
+                                6.7031
+                            ],
+                            "bbox": [
+                                0.4154,
+                                6.579,
+                                1.4469,
+                                6.7031
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Violation Date": {
+                        "value": "01/26/2023",
+                        "conf": "",
+                        "line_id": "p4_l77",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l77",
+                            "polygon": [
+                                0.4154,
+                                6.579,
+                                1.4469,
+                                6.579,
+                                1.4469,
+                                6.7031,
+                                0.4154,
+                                6.7031
+                            ],
+                            "bbox": [
+                                0.4154,
+                                6.579,
+                                1.4469,
+                                6.7031
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_violation_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Conviction Date": {
+                        "value": "03/01/2023",
+                        "conf": "",
+                        "line_id": "p4_l78",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l78",
+                            "polygon": [
+                                1.6522,
+                                6.5838,
+                                2.2348,
+                                6.5838,
+                                2.2348,
+                                6.6936,
+                                1.6522,
+                                6.6936
+                            ],
+                            "bbox": [
+                                1.6522,
+                                6.5838,
+                                2.2348,
+                                6.6936
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_conviction_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "St Code": {
+                        "value": "Kansas",
+                        "conf": "",
+                        "line_id": "p4_l79",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l79",
+                            "polygon": [
+                                2.3733,
+                                6.5838,
+                                2.5596,
+                                6.5885,
+                                2.5548,
+                                6.6936,
+                                2.3733,
+                                6.6888
+                            ],
+                            "bbox": [
+                                2.3733,
+                                6.5838,
+                                2.5596,
+                                6.6936
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_st_code",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Viol Code": {
+                        "value": "575",
+                        "conf": "",
+                        "line_id": "p4_l80",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l80",
+                            "polygon": [
+                                3.5815,
+                                6.5885,
+                                3.7916,
+                                6.5885,
+                                3.7868,
+                                6.6936,
+                                3.5815,
+                                6.6936
+                            ],
+                            "bbox": [
+                                3.5815,
+                                6.5885,
+                                3.7916,
+                                6.6936
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_viol_code",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Description": {
+                        "value": "S93 UNLAWFUL SPEED",
+                        "conf": "",
+                        "line_id": "p4_l81",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l81",
+                            "polygon": [
+                                4.3694,
+                                6.579,
+                                5.6874,
+                                6.5742,
+                                5.6921,
+                                6.6984,
+                                4.3694,
+                                6.7031
+                            ],
+                            "bbox": [
+                                4.3694,
+                                6.5742,
+                                5.6921,
+                                6.7031
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_description",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Speed": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "Location": {
+                        "value": "",
+                        "conf": "",
+                        "line_id": null
+                    },
+                    "Points": {
+                        "value": "3",
+                        "conf": "",
+                        "line_id": "p4_l86",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l86",
+                            "polygon": [
+                                7.8888,
+                                6.5981,
+                                7.9508,
+                                6.5981,
+                                7.9508,
+                                6.684,
+                                7.8888,
+                                6.684
+                            ],
+                            "bbox": [
+                                7.8888,
+                                6.5981,
+                                7.9508,
+                                6.684
+                            ],
+                            "unit": "inch",
+                            "class_name": "violations_convictions_failure_to_appear_or_accidents_0_points",
+                            "match_type": "llm_embedded"
+                        }
+                    }
+                }
+            ],
+            "Suspensions": [],
+            "License Information": [
+                {
+                    "Type": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Issue Date": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Expiration Date": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Status": {
+                        "value": "VALID",
+                        "conf": "0.99"
+                    },
+                    "Class": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Endorsements": {
+                        "value": "",
+                        "conf": "0.99"
+                    },
+                    "Restrictions": {
+                        "value": "",
+                        "conf": "0.99"
+                    }
+                },
+                {
+                    "Type": {
+                        "value": "PERSONAL",
+                        "conf": "",
+                        "line_id": "p4_l50",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l50",
+                            "polygon": [
+                                0.382,
+                                4.4592,
+                                1.4899,
+                                4.4592,
+                                1.4899,
+                                4.5738,
+                                0.382,
+                                4.5786
+                            ],
+                            "bbox": [
+                                0.382,
+                                4.4592,
+                                1.4899,
+                                4.5786
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Issue Date": {
+                        "value": "11/02/2023",
+                        "conf": "",
+                        "line_id": "p4_l52",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l52",
+                            "polygon": [
+                                3.5146,
+                                4.4544,
+                                4.441,
+                                4.4544,
+                                4.441,
+                                4.5738,
+                                3.5146,
+                                4.5786
+                            ],
+                            "bbox": [
+                                3.5146,
+                                4.4544,
+                                4.441,
+                                4.5786
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_issue_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Expiration Date": {
+                        "value": "05/31/2031",
+                        "conf": "",
+                        "line_id": "p4_l53",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l53",
+                            "polygon": [
+                                4.6511,
+                                4.4592,
+                                5.6301,
+                                4.4592,
+                                5.6301,
+                                4.5786,
+                                4.6511,
+                                4.5833
+                            ],
+                            "bbox": [
+                                4.6511,
+                                4.4592,
+                                5.6301,
+                                4.5833
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_expiration_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Status": {
+                        "value": "VALID",
+                        "conf": "",
+                        "line_id": "p4_l54",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l54",
+                            "polygon": [
+                                6.0169,
+                                4.4592,
+                                6.757,
+                                4.4544,
+                                6.757,
+                                4.5786,
+                                6.0169,
+                                4.5786
+                            ],
+                            "bbox": [
+                                6.0169,
+                                4.4544,
+                                6.757,
+                                4.5786
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_status",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Class": {
+                        "value": "E",
+                        "conf": "",
+                        "line_id": "p4_l56",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l56",
+                            "polygon": [
+                                1.5281,
+                                4.5738,
+                                4.9758,
+                                4.5738,
+                                4.9758,
+                                4.6979,
+                                1.5281,
+                                4.6979
+                            ],
+                            "bbox": [
+                                1.5281,
+                                4.5738,
+                                4.9758,
+                                4.6979
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_class",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Endorsements": {
+                        "value": "TANK VEHICLE",
+                        "conf": "",
+                        "line_id": "p4_l63",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l63",
+                            "polygon": [
+                                1.7955,
+                                4.9462,
+                                2.6216,
+                                4.9462,
+                                2.6216,
+                                5.0608,
+                                1.7955,
+                                5.056
+                            ],
+                            "bbox": [
+                                1.7955,
+                                4.9462,
+                                2.6216,
+                                5.0608
+                            ],
+                            "unit": "inch",
+                            "class_name": "license_information_0_endorsements",
+                            "match_type": "llm_embedded"
+                        }
+                    }
+                }
+            ],
+            "CDL Medical Information": [
+                {
+                    "Self Certificate Type": {
+                        "value": "NON-EXCEPTED INTERSTATE",
+                        "conf": "",
+                        "line_id": "p4_l100",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l100",
+                            "polygon": [
+                                2.507,
+                                8.9518,
+                                4.7419,
+                                8.9518,
+                                4.7419,
+                                9.0712,
+                                2.507,
+                                9.076
+                            ],
+                            "bbox": [
+                                2.507,
+                                8.9518,
+                                4.7419,
+                                9.076
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_self_certificate_type",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Issued Date": {
+                        "value": "07/17/2023",
+                        "conf": "",
+                        "line_id": "p4_l93",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l93",
+                            "polygon": [
+                                0.5921,
+                                9.0807,
+                                1.5567,
+                                9.0807,
+                                1.5567,
+                                9.1858,
+                                0.5921,
+                                9.1905
+                            ],
+                            "bbox": [
+                                0.5921,
+                                9.0807,
+                                1.5567,
+                                9.1905
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_issued_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Expiration Date": {
+                        "value": "07/17/2025",
+                        "conf": "",
+                        "line_id": "p4_l101",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l101",
+                            "polygon": [
+                                2.507,
+                                9.0807,
+                                3.5194,
+                                9.076,
+                                3.5194,
+                                9.1905,
+                                2.507,
+                                9.1953
+                            ],
+                            "bbox": [
+                                2.507,
+                                9.076,
+                                3.5194,
+                                9.1953
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_expiration_date",
+                            "match_type": "llm_embedded"
+                        }
+                    },
+                    "Status": {
+                        "value": "CERTIFIED",
+                        "conf": "",
+                        "line_id": "p4_l92",
+                        "source_llm": {
+                            "page": 4,
+                            "line_id": "p4_l92",
+                            "polygon": [
+                                0.5874,
+                                8.9566,
+                                1.8146,
+                                8.9566,
+                                1.8146,
+                                9.0664,
+                                0.5874,
+                                9.0664
+                            ],
+                            "bbox": [
+                                0.5874,
+                                8.9566,
+                                1.8146,
+                                9.0664
+                            ],
+                            "unit": "inch",
+                            "class_name": "cdl_medical_information_0_status",
+                            "match_type": "llm_embedded"
+                        }
+                    }
+                }
+            ],
+            "Miscellaneous State Data": {
+                "value": "License: COMMERCIAL Class A: Cust Pts: TOTAL STATE POINTS IS COMPUTED AND MAY NOT REFLECT THE ACTUAL TOTAL POINTS AT THE STATE PRIOR LICENSE: ARIZONA L13023887 ISSUANCE HISTORY 4/14/2017 CLASS E REPLACEMENT 11/30/2017 CLASS A REPLACEMENT 4/13/2018 CLASS E REPLACEMENT 12/19/2023 CLASS A REPLACEMENT EXAMS TAKEN: 12/19/2023, TYPE: VISION, ATTEMPTS: 2, STATUS: PASS 4/12/2017, TYPE: ROAD SIGN, ATTEMPTS: 1, STATUS: WAIVER 4/12/2017, TYPE: ROAD RULES, ATTEMPTS: 1, STATUS: WAIVER 11/2/2023, TYPE: DRIVING, ATTEMPTS: 2, STATUS: RECIPROCATE N/A, TYPE: MOTORCYCLE RULES, ATTEMPTS: 0, STATUS: N/A N/A, TYPE: MOTORCYCLE SKILLS, ATTEMPTS: 0, STATUS: N/A CDL EXAMS TAKEN: 12/19/2023, TYPE: VISION, ATTEMPTS: 3, STATUS: PASS 11/2/2023, TYPE: GENERAL KNOWLEDGE, ATTEMPTS: 3, STATUS: RECIPROCATE 11/2/2023, TYPE: AIRBRAKES, ATTEMPTS: 2, STATUS: RECIPROCATE 11/2/2023, TYPE: COMBINED VEHICLE, ATTEMPTS: 2, STATUS: RECIPROCATE N/A, TYPE: DOUBLE TRIPLE, ATTEMPTS: 0, STATUS: N/A 11/2/2023, TYPE: TANKER, ATTEMPTS: 2, STATUS: RECIPROCATE N/A, TYPE: HAZARDOUS MATERIALS, ATTEMPTS: 0, STATUS: N/A N/A, TYPE: PASSENGER TRANSPORTATION, ATTEMPTS: 0, STATUS: N/A 11/2/2023, TYPE: INSPECTION, ATTEMPTS: 2, STATUS: RECIPROCATE 11/2/2023, TYPE: SKILLS, ATTEMPTS: 2, STATUS: RECIPROCATE 11/2/2023, TYPE: BASIC SKILLS, ATTEMPTS: 2, STATUS: RECIPROCATE N/A, TYPE: SCHOOL BUS, ATTEMPTS: 0, STATUS: N/A REAL ID COMPLIANT ORGAN DONOR IMMIGRANT BLOCKED PERSONAL INFORMATION BLOCKED FOR MAILING LIST PERSON HAS A DIGITAL IMAGE ELIGIBLE TO ELECT DRIVER SCHOOL. DRIVER HAS MADE 0 ELECTIONS. VIOLATIONS COMMITTED WHILE A CDL HOLDER OR IN A CMV VEHICLE ARE NOT ELIGIBLE FOR DRIVING SCHOOL ELECTION. RECORD APPEARS IN CDLIS",
+                "conf": "",
+                "line_id": "p4_l106",
+                "source_llm": {
+                    "page": 4,
+                    "line_id": "p4_l106",
+                    "polygon": [
+                        0.3916,
+                        4.7075,
+                        1.6331,
+                        4.7027,
+                        1.6331,
+                        4.8173,
+                        0.3916,
+                        4.822
+                    ],
+                    "bbox": [
+                        0.3916,
+                        4.7027,
+                        1.6331,
+                        4.822
+                    ],
+                    "unit": "inch",
+                    "class_name": "miscellaneous_state_data",
+                    "match_type": "llm_embedded"
+                }
+            },
+            "Processed Date": {
+                "value": "04/22/2026",
+                "conf": "1.00"
+            },
+            "Years Of Experience": {
+                "value": 3,
+                "conf": "1.00"
+            },
+            "Highlighted PDF URL": {
+                "value": "https://fuwnewsubmissionuat.blob.core.windows.net/futuristic-uw-uat/media_4b2e88d0-3a46-46a8-b8ef-7c94cd427a9e/COMPASS_DRIVING_RECORDS_MVR_highlighted.pdf?se=2027-04-22T10%3A15%3A01Z&sp=r&sv=2026-02-06&sr=b&sig=SMiIdRMZUMI/CYfXZo2/7%2BlRkcD9S1FOQke72DYgyuw%3D",
+                "conf": 0.48
+            },
+            "File URL": {
+                "value": "https://fuwnewsubmissionuat.blob.core.windows.net/futuristic-uw-uat/media_4b2e88d0-3a46-46a8-b8ef-7c94cd427a9e/COMPASS_DRIVING_RECORDS_MVR.pdf?se=2027-04-22T10%3A14%3A58Z&sp=r&sv=2026-02-06&sr=b&sig=zKx9CxinHKg4F9YMfU4T2pakEi4hpHZXEgEg0NWHdGE%3D",
+                "conf": "1.00"
+            },
+            "License Information - Summary": {
+                "value": "(1) Class  () - VALID. Iss: , Exp:  | (2) Class E (PERSONAL) - VALID. Iss: 11/02/2023, Exp: 05/31/2031, Endorse: TANK VEHICLE",
+                "conf": "1.00"
+            },
+            "Violations/Convictions Failure to Appear or Accidents - Summary": {
+                "value": "[01/26/2023] OSVIOL: S93 UNLAWFUL SPEED (Conv: 03/01/2023) (Code: 575) (State: Kansas) (Pts: 3)",
+                "conf": "1.00"
+            },
+            "Violations/Convictions Failure to Appear or Accidents - Count": {
+                "value": 1,
+                "conf": "1.00"
+            },
+            "Suspensions - Summary": {
+                "value": "",
+                "conf": "1.00"
+            },
+            "Suspensions - Count": {
+                "value": 0,
+                "conf": "1.00"
+            }
+        }
+    ],
+    "doc_type": {
+        "value": "Campass",
+        "conf": 85.44
+    }
+}
