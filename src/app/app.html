@@ -1,4 +1,78 @@
 <main class="workspace" [class.dark-theme]="isDarkTheme">
+  @if (workflowMode === 'import') {
+    <section class="import-shell">
+      <header class="import-header">
+        <div class="import-brand">
+          <span class="app-logo">MVR</span>
+          <div>
+            <h1>MVR Insight</h1>
+            <p>AI-powered driver record review</p>
+          </div>
+        </div>
+
+        <div class="import-actions">
+          <span>Falcon Integration</span>
+          <button
+            class="theme-toggle"
+            type="button"
+            [class.on]="isDarkTheme"
+            (click)="toggleTheme()"
+            [attr.aria-label]="isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'"
+          >
+            <span></span>
+            <b>{{ isDarkTheme ? 'Dark' : 'Light' }}</b>
+          </button>
+        </div>
+      </header>
+
+      <section class="import-card">
+        <div class="import-copy">
+          <span class="hero-eyebrow">Falcon Driver Workspace</span>
+          <h2>Import MVR Document</h2>
+          <p>
+            Upload the MVR PDF. The document is sent to Falcon as base64, AI extracts the driver JSON, and this app
+            opens the review workspace when the batch is complete.
+          </p>
+        </div>
+
+        <input #pdfInput type="file" accept="application/pdf,.pdf" hidden (change)="onPdfSelected($event)" />
+
+        <button
+          class="pdf-dropzone"
+          type="button"
+          [class.has-file]="selectedPdfFile"
+          (click)="pdfInput.click()"
+          (drop)="onPdfDrop($event)"
+          (dragover)="onDragOver($event)"
+        >
+          <span class="drop-icon">PDF</span>
+          <strong>{{ selectedPdfFile ? selectedPdfFile.name : 'MVR PDF Document' }}</strong>
+          <small>{{ selectedPdfFile ? selectedPdfSize : 'Drop PDF here or click to browse' }}</small>
+          @if (selectedPdfFile) {
+            <i type="button" (click)="clearSelectedPdf($event)">x</i>
+          }
+        </button>
+
+        <section class="upload-status-card" [class.error]="uploadStatus === 'error'" [class.done]="uploadStatus === 'done'">
+          <div>
+            <span>{{ uploadStepLabel }}</span>
+            <strong>{{ uploadMessage }}</strong>
+            @if (batchId) {
+              <small>Batch ID: {{ batchId }}</small>
+            }
+            @if (uploadError) {
+              <small class="upload-error">{{ uploadError }}</small>
+            }
+          </div>
+          <b>{{ isProcessingUpload ? 'Working' : uploadStatus === 'done' ? 'Done' : 'Ready' }}</b>
+        </section>
+
+        <button class="process-button" type="button" [disabled]="!canProcessUpload" (click)="processUploadedPdf()">
+          {{ isProcessingUpload ? 'Processing MVR...' : 'Process & Review ->' }}
+        </button>
+      </section>
+    </section>
+  } @else {
   <section class="shell review-shell">
     <header class="review-header">
       <div class="brand-line">
@@ -23,7 +97,7 @@
           <span></span>
           <b>{{ isDarkTheme ? 'Dark' : 'Light' }}</b>
         </button>
-        <button type="button" aria-label="Close">x</button>
+        <button type="button" aria-label="Close" (click)="requestCancelReset()">x</button>
       </div>
     </header>
 
@@ -68,7 +142,14 @@
           <strong>{{ pdfZoomPercent }}%</strong>
           <button type="button">+</button>
           <button type="button">Fit</button>
-          <button type="button">All</button>
+          <button
+            class="mark-toggle"
+            type="button"
+            [class.focus-mode]="showDocumentMarks"
+            (click)="toggleDocumentMarks()"
+          >
+            {{ showDocumentMarks ? 'All' : 'Focus' }}
+          </button>
 
           <span class="toolbar-spacer"></span>
           <span class="filter-chip low-chip">Low conf</span>
@@ -368,10 +449,32 @@
     </section>
 
     <footer class="review-footer">
-      <button class="footer-cancel" type="button">Cancel</button>
+      <button class="footer-cancel" type="button" (click)="requestCancelReset()">Cancel</button>
       <button class="footer-submit" type="button" (click)="openSubmitModal()">Confirm & Submit</button>
     </footer>
   </section>
+
+  @if (showCancelModal) {
+    <section class="submit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+      <article class="submit-modal cancel-modal">
+        <h2 id="cancel-title">Cancel Review?</h2>
+        <p class="submit-copy">
+          Are you sure you want to cancel this MVR review? The current PDF, extracted driver data, and review changes
+          will be cleared.
+        </p>
+
+        <div class="submit-warning cancel-warning">
+          <strong>!</strong>
+          <span>This will reset the app back to the upload screen.</span>
+        </div>
+
+        <footer class="submit-modal-actions">
+          <button class="footer-cancel" type="button" (click)="closeCancelModal()">Keep Reviewing</button>
+          <button class="footer-submit danger-submit" type="button" (click)="confirmCancelReset()">Yes, Reset Page</button>
+        </footer>
+      </article>
+    </section>
+  }
 
   @if (showSubmitModal) {
     <section class="submit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="submit-title">
@@ -428,5 +531,6 @@
         </footer>
       </article>
     </section>
+  }
   }
 </main>

@@ -2,11 +2,14 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf';
+import { environment } from '../environments/environment';
 
 type ConfidenceLevel = 'low' | 'high';
 type ReviewTab = 'driver' | 'violations' | 'validation' | 'change-log';
 type FieldStatus = 'pending' | 'accepted' | 'rejected' | 'editing';
 type AppTheme = 'light' | 'dark';
+type WorkflowMode = 'import' | 'review';
+type UploadStatus = 'idle' | 'reading' | 'authenticating' | 'queued' | 'running' | 'done' | 'error';
 
 interface SourceLLM {
   page: number;
@@ -171,8 +174,11 @@ const FALLBACK_CONFIDENCE: Record<string, number> = {
   styleUrl: './app.scss',
 })
 export class App implements OnInit, AfterViewInit {
-  readonly jsonUrl = 'mvr/compass-driving-records-mvr.json';
-  readonly pdfUrl = 'mvr/compass-driving-records-mvr-highlighted.pdf';
+  private readonly apiConfig = environment.mvrApi;
+  private readonly apiBaseUrl = this.apiConfig.baseUrl.replace(/\/$/, '');
+  private readonly tokenUser = this.apiConfig.tokenUser;
+  private readonly pollIntervalMs = this.apiConfig.pollIntervalMs;
+  private readonly pollTimeoutMs = this.apiConfig.pollTimeoutMs;
 
   quote = {
     id: '1068524',
@@ -190,16 +196,25 @@ export class App implements OnInit, AfterViewInit {
   ];
 
   mode: 'list' | 'document' = 'list';
+  workflowMode: WorkflowMode = 'import';
   activeTab: ReviewTab = 'driver';
   theme: AppTheme = 'dark';
   selectedReason = '-- select reason --';
   selectedFieldId = 'license-number';
   showSubmitModal = false;
+  showCancelModal = false;
   submittedToFalcon = false;
-  pdfFileName = 'MVR Detail.pdf';
+  pdfFileName = '';
+  selectedPdfFile: File | null = null;
+  uploadStatus: UploadStatus = 'idle';
+  uploadMessage = 'Upload the MVR PDF to begin AI extraction.';
+  uploadError = '';
+  batchId: number | string | null = null;
+  pollAttempt = 0;
   mvrData: MvrDocument | null = null;
   activeDriverIndex = 0;
   pdfPageScale = 1.55;
+  showDocumentMarks = true;
   renderedPdfPage = 1;
   detailSections: DetailSection[] = [];
   lowGroupOpen = true;
@@ -213,6 +228,8 @@ export class App implements OnInit, AfterViewInit {
   @ViewChild('pdfFrame') private readonly pdfFrame?: ElementRef<HTMLElement>;
   private pdfDocument: pdfjsLib.PDFDocumentProxy | null = null;
   private renderTask: pdfjsLib.RenderTask | null = null;
+  private pdfSourceUrl = '';
+  private pdfObjectUrl = '';
   private readonly editedFieldIds = new Set<string>();
 
   fields: ReviewField[] = [
@@ -301,12 +318,13 @@ export class App implements OnInit, AfterViewInit {
 
   async ngOnInit(): Promise<void> {
     this.loadThemePreference();
-    await this.loadRealMvrData();
   }
 
   async ngAfterViewInit(): Promise<void> {
-    await this.loadPdfDocument();
-    await this.renderPdfPage(this.selectedPdfPage);
+    if (this.workflowMode === 'review') {
+      await this.loadPdfDocument();
+      await this.renderPdfPage(this.selectedPdfPage);
+    }
   }
 
   get isDarkTheme(): boolean {
@@ -326,6 +344,7 @@ export class App implements OnInit, AfterViewInit {
   }
 
   get documentHotspots(): ReviewField[] {
+    if (!this.showDocumentMarks) return [];
     return this.lowFields.filter((field) => field.page === this.selectedPdfPage && field.bbox);
   }
 
@@ -443,6 +462,33 @@ export class App implements OnInit, AfterViewInit {
     return this.mvrData?.drivers[this.activeDriverIndex];
   }
 
+  get isProcessingUpload(): boolean {
+    return ['reading', 'authenticating', 'queued', 'running'].includes(this.uploadStatus);
+  }
+
+  get canProcessUpload(): boolean {
+    return !!this.selectedPdfFile && !this.isProcessingUpload;
+  }
+
+  get selectedPdfSize(): string {
+    if (!this.selectedPdfFile) return '';
+    const sizeKb = this.selectedPdfFile.size / 1024;
+    return sizeKb >= 1024 ? `${(sizeKb / 1024).toFixed(1)} MB` : `${Math.round(sizeKb)} KB`;
+  }
+
+  get uploadStepLabel(): string {
+    const labels: Record<UploadStatus, string> = {
+      idle: 'Ready',
+      reading: 'Encoding PDF',
+      authenticating: 'Authenticating',
+      queued: 'Queued',
+      running: 'Extracting',
+      done: 'Ready for review',
+      error: 'Needs attention',
+    };
+    return labels[this.uploadStatus];
+  }
+
   openDocument(field: ReviewField): void {
     this.selectField(field);
   }
@@ -504,6 +550,10 @@ export class App implements OnInit, AfterViewInit {
     localStorage.setItem('mvr-review-theme', this.theme);
   }
 
+  toggleDocumentMarks(): void {
+    this.showDocumentMarks = !this.showDocumentMarks;
+  }
+
   openSubmitModal(): void {
     this.submittedToFalcon = false;
     this.showSubmitModal = true;
@@ -511,6 +561,37 @@ export class App implements OnInit, AfterViewInit {
 
   closeSubmitModal(): void {
     this.showSubmitModal = false;
+  }
+
+  requestCancelReset(): void {
+    this.showCancelModal = true;
+  }
+
+  closeCancelModal(): void {
+    this.showCancelModal = false;
+  }
+
+  confirmCancelReset(): void {
+    this.renderTask?.cancel();
+    this.renderTask = null;
+    this.pdfDocument = null;
+    this.clearSelectedPdf();
+    this.workflowMode = 'import';
+    this.mode = 'list';
+    this.activeTab = 'driver';
+    this.selectedReason = '-- select reason --';
+    this.selectedFieldId = 'license-number';
+    this.showSubmitModal = false;
+    this.showCancelModal = false;
+    this.submittedToFalcon = false;
+    this.mvrData = null;
+    this.activeDriverIndex = 0;
+    this.renderedPdfPage = 1;
+    this.detailSections = [];
+    this.openDetailSections = {};
+    this.openDetailItems = {};
+    this.openViolationItems = {};
+    this.editedFieldIds.clear();
   }
 
   submitToFalcon(): void {
@@ -523,6 +604,70 @@ export class App implements OnInit, AfterViewInit {
       rejected: this.rejectedCount,
       pending: this.pendingFields.length,
     });
+  }
+
+  onPdfSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (file) this.setPdfFile(file);
+    input.value = '';
+  }
+
+  onPdfDrop(event: DragEvent): void {
+    event.preventDefault();
+    const file = Array.from(event.dataTransfer?.files ?? []).find((item) => item.type === 'application/pdf' || item.name.toLowerCase().endsWith('.pdf'));
+    if (file) this.setPdfFile(file);
+  }
+
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+  }
+
+  clearSelectedPdf(event?: Event): void {
+    event?.stopPropagation();
+    if (this.pdfObjectUrl) URL.revokeObjectURL(this.pdfObjectUrl);
+    this.selectedPdfFile = null;
+    this.pdfObjectUrl = '';
+    this.pdfSourceUrl = '';
+    this.pdfFileName = '';
+    this.batchId = null;
+    this.pollAttempt = 0;
+    this.uploadStatus = 'idle';
+    this.uploadMessage = 'Upload the MVR PDF to begin AI extraction.';
+    this.uploadError = '';
+  }
+
+  async processUploadedPdf(): Promise<void> {
+    if (!this.selectedPdfFile || this.isProcessingUpload) return;
+
+    this.uploadError = '';
+    this.batchId = null;
+    this.pollAttempt = 0;
+
+    try {
+      this.uploadStatus = 'reading';
+      this.uploadMessage = 'Converting PDF to base64 for Falcon MVR extraction.';
+      const fileData = await this.fileToBase64(this.selectedPdfFile);
+
+      this.uploadStatus = 'authenticating';
+      this.uploadMessage = 'Getting secure Falcon API token.';
+      const token = await this.getMvrToken();
+
+      this.uploadStatus = 'queued';
+      this.uploadMessage = 'Submitting MVR batch to AI extraction service.';
+      const batch = await this.submitMvrBatch(token, fileData, this.selectedPdfFile.name);
+      this.batchId = batch.batch_id;
+      this.uploadMessage = `Batch ${this.batchId} queued. Waiting for extraction results.`;
+
+      const statusResponse = await this.pollMvrBatch(token, this.batchId);
+      this.uploadStatus = 'done';
+      this.uploadMessage = 'Extraction complete. Opening review workspace.';
+      await this.loadApiResult(statusResponse);
+    } catch (error) {
+      this.uploadStatus = 'error';
+      this.uploadError = error instanceof Error ? error.message : 'Unable to process MVR PDF.';
+      this.uploadMessage = 'The upload could not be completed.';
+    }
   }
 
   businessConfidence(field: ReviewField): number {
@@ -584,20 +729,6 @@ export class App implements OnInit, AfterViewInit {
     this.applyDriver(driver);
   }
 
-  private async loadRealMvrData(): Promise<void> {
-    try {
-      const response = await fetch(this.jsonUrl);
-      const data = (await response.json()) as MvrDocument;
-      this.mvrData = data;
-      const driver = data.drivers[0];
-      if (!driver) return;
-
-      this.applyDriver(driver);
-    } catch (error) {
-      console.error('Unable to load MVR JSON', error);
-    }
-  }
-
   private loadThemePreference(): void {
     const savedTheme = localStorage.getItem('mvr-review-theme');
     if (savedTheme === 'dark' || savedTheme === 'light') {
@@ -606,7 +737,7 @@ export class App implements OnInit, AfterViewInit {
   }
 
   private applyDriver(driver: DriverRecord): void {
-    this.pdfFileName = this.fieldValue(driver['File Name']) || 'COMPASS DRIVING RECORDS MVR.pdf';
+    this.pdfFileName = this.fieldValue(driver['File Name']) || this.selectedPdfFile?.name || 'MVR.pdf';
     this.quote = {
       id: this.fieldValue(driver['License Number']) || '1068524',
       insured: this.driverName(driver),
@@ -626,7 +757,7 @@ export class App implements OnInit, AfterViewInit {
     this.lowGroupOpen = true;
     this.highGroupOpen = false;
     this.selectedFieldId = this.lowFields[0]?.id ?? this.fields[0]?.id ?? '';
-    this.updatePdfPage(this.selectedField?.page ?? 1);
+    if (this.pdfCanvas) void this.updatePdfPage(this.selectedField?.page ?? 1);
   }
 
   private buildReviewFields(driver: DriverRecord): ReviewField[] {
@@ -769,7 +900,8 @@ export class App implements OnInit, AfterViewInit {
 
   private async loadPdfDocument(): Promise<void> {
     if (this.pdfDocument) return;
-    this.pdfDocument = await pdfjsLib.getDocument(this.pdfUrl).promise;
+    if (!this.pdfSourceUrl) return;
+    this.pdfDocument = await pdfjsLib.getDocument(this.pdfSourceUrl).promise;
   }
 
   private async updatePdfPage(page: number): Promise<void> {
@@ -850,5 +982,145 @@ export class App implements OnInit, AfterViewInit {
 
   private slug(value: string): string {
     return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+
+  private setPdfFile(file: File): void {
+    if (!file.name.toLowerCase().endsWith('.pdf')) {
+      this.uploadStatus = 'error';
+      this.uploadError = 'Only PDF files are supported for MVR extraction.';
+      return;
+    }
+
+    if (this.pdfObjectUrl) URL.revokeObjectURL(this.pdfObjectUrl);
+    this.selectedPdfFile = file;
+    this.pdfFileName = file.name;
+    this.pdfObjectUrl = URL.createObjectURL(file);
+    this.pdfSourceUrl = this.pdfObjectUrl;
+    this.uploadStatus = 'idle';
+    this.uploadError = '';
+    this.uploadMessage = 'PDF selected. Start processing when ready.';
+  }
+
+  private fileToBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Unable to read the selected PDF.'));
+      reader.onload = () => {
+        const result = String(reader.result ?? '');
+        resolve(result.includes(',') ? result.split(',')[1] : result);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  private async getMvrToken(): Promise<string> {
+    const response = await fetch(`${this.apiBaseUrl}/get-token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(this.tokenUser),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Token request failed (${response.status}).`);
+    }
+
+    const data = (await response.json()) as { token?: string };
+    if (!data.token) throw new Error('Token response did not include a token.');
+    return data.token;
+  }
+
+  private async submitMvrBatch(token: string, fileData: string, fileName: string): Promise<{ batch_id: number | string }> {
+    const payload = {
+      quote_id: `BATCH-MVR-${Date.now()}`,
+      callback_url: this.apiConfig.callbackUrl,
+      include_bbox: String(this.apiConfig.includeBbox),
+      include_highlighted_pdf: String(this.apiConfig.includeHighlightedPdf),
+      files: [
+        {
+          file_name: fileName,
+          file_data: fileData,
+        },
+      ],
+    };
+
+    const response = await fetch(`${this.apiBaseUrl}/get-mvr-data-batch`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok && response.status !== 202) {
+      throw new Error(`MVR batch request failed (${response.status}).`);
+    }
+
+    const data = (await response.json()) as { batch_id?: number | string };
+    if (!data.batch_id) throw new Error('Batch response did not include batch_id.');
+    return { batch_id: data.batch_id };
+  }
+
+  private async pollMvrBatch(token: string, batchId: number | string): Promise<Record<string, unknown>> {
+    const startedAt = Date.now();
+    const completedStatuses = new Set(['completed', 'complete', 'done']);
+    const failedStatuses = new Set(['failed', 'error']);
+
+    while (Date.now() - startedAt < this.pollTimeoutMs) {
+      this.pollAttempt += 1;
+      this.uploadStatus = 'running';
+      this.uploadMessage = `Batch ${batchId} is processing. Status check ${this.pollAttempt}.`;
+
+      const response = await fetch(`${this.apiBaseUrl}/get-mvr-batch-status?batch_id=${encodeURIComponent(String(batchId))}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`Batch status request failed (${response.status}).`);
+      }
+
+      const data = (await response.json()) as Record<string, unknown>;
+      const status = String(data['status'] ?? '').toLowerCase();
+
+      if (completedStatuses.has(status)) return data;
+      if (failedStatuses.has(status)) throw new Error(`MVR batch ended with status "${status}".`);
+
+      await this.delay(this.pollIntervalMs);
+    }
+
+    throw new Error('MVR batch polling timed out.');
+  }
+
+  private async loadApiResult(response: Record<string, unknown>): Promise<void> {
+    const results = Array.isArray(response['results']) ? (response['results'] as Record<string, unknown>[]) : [];
+    const firstResult = results[0];
+    const result = firstResult?.['result'] as MvrDocument | undefined;
+    const drivers = result?.drivers;
+
+    if (!Array.isArray(drivers) || !drivers.length) {
+      throw new Error('API response did not include driver extraction results.');
+    }
+
+    this.mvrData = { drivers };
+    this.activeDriverIndex = 0;
+    this.workflowMode = 'review';
+    this.pdfDocument = null;
+    this.applyDriver(drivers[0]);
+
+    if (!this.pdfSourceUrl) {
+      const fileUrl = this.fieldValue(drivers[0]['File URL']);
+      this.pdfSourceUrl = fileUrl;
+    }
+
+    setTimeout(() => {
+      void this.loadPdfDocument().then(() => this.renderPdfPage(this.selectedPdfPage));
+    });
+  }
+
+  private delay(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }

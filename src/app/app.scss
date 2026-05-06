@@ -1661,6 +1661,16 @@ mark {
   background: #3b485a;
 }
 
+.viewer-toolbar .mark-toggle {
+  min-width: 72px;
+}
+
+.viewer-toolbar .mark-toggle:not(.focus-mode) {
+  border-color: #2563eb;
+  background: #173c76;
+  color: #dbeafe;
+}
+
 .filter-chip {
   padding: 4px 10px;
   background: rgba(15, 23, 42, 0.28);
@@ -3321,6 +3331,24 @@ mark {
   box-shadow: 0 18px 38px rgba(37, 99, 235, 0.34);
 }
 
+.cancel-modal {
+  width: min(100%, 540px);
+}
+
+.cancel-warning {
+  margin-top: 4px;
+}
+
+.submit-modal-actions .danger-submit {
+  border-color: #dc2626;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  box-shadow: 0 14px 30px rgba(220, 38, 38, 0.24);
+}
+
+.submit-modal-actions .danger-submit:hover {
+  box-shadow: 0 18px 38px rgba(220, 38, 38, 0.3);
+}
+
 .dark-theme .submit-modal {
   border: 1px solid rgba(96, 165, 250, 0.24);
   background: #101b2b;
@@ -3339,6 +3367,302 @@ mark {
 
 .dark-theme .submit-summary {
   background: #0b1423;
+}
+
+.import-shell {
+  display: grid;
+  height: calc(100vh - 36px);
+  min-height: 0;
+  grid-template-rows: auto 1fr;
+  border-radius: 18px;
+  overflow: auto;
+  background: #eef3f9;
+  color: #0f172a;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.34);
+}
+
+.import-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  border-bottom: 1px solid #dbe4ef;
+  background: #ffffff;
+  padding: 18px 28px;
+}
+
+.import-brand,
+.import-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-logo {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #14b8a6);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.import-brand h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.import-brand p {
+  margin: 4px 0 0;
+  color: #8aa0bd;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.import-actions > span {
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.import-actions .theme-toggle {
+  width: auto;
+  height: auto;
+  min-height: 38px;
+  border: 1px solid #d7e0ec;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 7px 12px;
+}
+
+.import-card {
+  align-self: start;
+  justify-self: center;
+  display: grid;
+  width: min(100%, 1080px);
+  gap: 16px;
+  margin: 28px auto;
+  border: 1px solid #dbe4ef;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 34px 52px;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.1);
+}
+
+.import-copy h2 {
+  margin: 0;
+  color: #07111f;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.import-copy p {
+  max-width: 900px;
+  margin: 12px 0 0;
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.pdf-dropzone {
+  position: relative;
+  display: grid;
+  min-height: 150px;
+  place-items: center;
+  border: 2px dashed #dbe4ef;
+  border-radius: 12px;
+  background: #f8fbff;
+  color: #0f172a;
+  padding: 22px 30px;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.pdf-dropzone:hover,
+.pdf-dropzone.has-file {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.pdf-dropzone:hover {
+  transform: translateY(-1px);
+}
+
+.drop-icon {
+  display: inline-grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 12px;
+  background: #e0ecff;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.pdf-dropzone strong {
+  max-width: 760px;
+  overflow-wrap: anywhere;
+  color: #059669;
+  font-size: 16px;
+  text-align: center;
+}
+
+.pdf-dropzone small {
+  color: #8aa0bd;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.pdf-dropzone i {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: #94a3b8;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.upload-status-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  padding: 14px 18px;
+}
+
+.upload-status-card div {
+  display: grid;
+  gap: 5px;
+}
+
+.upload-status-card span {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.upload-status-card strong {
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.upload-status-card small {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.upload-status-card b {
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 8px 13px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.upload-status-card.error {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.upload-status-card.error span,
+.upload-error {
+  color: #dc2626;
+}
+
+.upload-status-card.done {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.process-button {
+  min-height: 54px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2f6df2, #1d4ed8);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 18px 34px rgba(37, 99, 235, 0.24);
+}
+
+.process-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.dark-theme .import-shell {
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  background:
+    radial-gradient(circle at 86% 0, rgba(20, 184, 166, 0.14), transparent 26%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(7, 16, 26, 0.98));
+  color: #e5edf8;
+}
+
+.dark-theme .import-header,
+.dark-theme .import-card {
+  border-color: rgba(96, 165, 250, 0.2);
+  background: rgba(14, 27, 45, 0.96);
+}
+
+.dark-theme .import-brand h1,
+.dark-theme .import-copy h2 {
+  color: #f8fbff;
+}
+
+.dark-theme .import-brand p,
+.dark-theme .import-copy p,
+.dark-theme .pdf-dropzone small {
+  color: #9fb0c9;
+}
+
+.dark-theme .import-actions .theme-toggle,
+.dark-theme .pdf-dropzone {
+  border-color: rgba(120, 151, 190, 0.3);
+  background: #101b2b;
+  color: #e5edf8;
+}
+
+.dark-theme .pdf-dropzone:hover,
+.dark-theme .pdf-dropzone.has-file {
+  border-color: #22c55e;
+  background: rgba(20, 83, 45, 0.2);
+}
+
+.dark-theme .drop-icon {
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+}
+
+.dark-theme .upload-status-card {
+  border-color: rgba(96, 165, 250, 0.28);
+  background: #0b1423;
+}
+
+.dark-theme .upload-status-card strong {
+  color: #e5edf8;
 }
 
 :host {
